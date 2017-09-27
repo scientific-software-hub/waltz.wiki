@@ -13,3 +13,14 @@ MVC.Object.extend(TangoWebapp.ui, {
 
 //... 
 ```
+
+3. start prototyping your component:
+
+```javascript
+/** @module DevicesTree*/
+(function(){
+
+    var devices_tree = webix.protoUI({...})
+
+})();
+```
