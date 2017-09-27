@@ -1,7 +1,7 @@
 #How to add new webix component
 
 1. create new file in `resources/tango_webapp` e.g. `resources/tango_webapp/device_tree.js`
-2. add newly created file to `setup.js`:
+2. add newly created file to `resources/tango_webapp/setup.js`:
 
 ```javascript
 MVC.Object.extend(TangoWebapp.ui, {
