@@ -120,4 +120,5 @@ new Test.Functional('devices_tree_test', {
 ```//html
 //index.html
 <script type="text/javascript" src="jmvc/include.js?tango_webapp,test"></script>
+                                                                 ^------------//
 ```
