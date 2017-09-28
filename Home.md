@@ -1,4 +1,4 @@
-#How to add new webix component
+# How to add new webix component
 
 1. create new file in `resources/tango_webapp` e.g. `resources/tango_webapp/device_tree.js`
 2. add newly created file to `resources/tango_webapp/setup.js`:
@@ -23,4 +23,45 @@ MVC.Object.extend(TangoWebapp.ui, {
     var devices_tree = webix.protoUI({...})
 
 })();
+```
+
+# How to properly initialize a new component
+
+1. Create application's ui after platform_context.init i.e. in application's main controller do:
+
+```javascript
+//controllers/tango_webapp/main_controller.js
+"platform_context.init subscribe": function (event) {
+  var platform_context = event.data;// event.data contains fully properly initialized PlatformContext model
+  webix.ui({
+     view: 'devices_tree', // custom webix component created above
+     context: platform_context
+  } ,0, 'content')
+}
+```
+
+2. In your component define __ui_ and _$init_ functions:
+
+```javascript
+//resources/tango_webapp/devices_tree.js
+
+
+/**
+ * This function returns ui definition for this component. It can be of any complexity
+ * 
+ * @private
+ */
+_ui:function(){
+  return {
+    template: 'ui'
+  };
+},
+/**
+ * @param {Object} config a configuration object passed to webix.ui function call
+ */
+$init: function(config){
+    webix.extend(config, this._ui());//attach our custom UI to this component
+
+    //config.context is a platform_context passed from main_controller, see above
+}
 ```
