@@ -27,12 +27,13 @@ MVC.Object.extend(TangoWebapp.ui, {
 
 # How to properly initialize a new component
 
-1. Create application's ui after platform_context.init i.e. in application's main controller do:
+1. Create application's ui after platform_context.create i.e. in application's main controller do:
 
 ```javascript
 //controllers/tango_webapp/main_controller.js
-"platform_context.init subscribe": function (event) {
-  var platform_context = event.data;// event.data contains fully properly initialized PlatformContext model
+"platform_context.create subscribe": function (event) {
+  // event.data contains fully properly initialized PlatformContext model
+  var platform_context = event.data;
   webix.ui({
      view: 'devices_tree', // custom webix component created above
      context: platform_context
