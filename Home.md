@@ -65,3 +65,53 @@ $init: function(config){
     //config.context is a platform_context passed from main_controller, see above
 }
 ```
+
+# How to do test driven development
+
+JavaScriptMVC provides testing facility. Tests can be unit or functional.
+
+## Functional
+
+1. Create functional test using command line tool:
+
+`$/tango_webapp> ./jmvcc jmvc/generate/test functional devices_tree`
+
+This creates file in `test/functional`. Move it into `tango_webapp` if required.
+
+2. Add newly created test:
+
+```javascript
+//apps/tango_webapp/test.js
+
+include.functional_test(
+  "tango_webapp/devices_tree"
+);
+```
+
+3. Now add some tests:
+
+```javascript
+//test/functional/tango_webapp/devices_tree_test.js
+new Test.Functional('devices_tree_test', {
+    test_open: function () {
+        webix.ui({
+            view: 'window',
+            body: {
+                view: 'devices_tree',
+                id: 'devices-tree-test',
+                //PlatformContext is created automatically during tests setup
+                //see test/setup.js
+                context: PlatformContext  
+            }
+        }).show();
+
+        this.assert_not($$('devices-tree-test').isVisible());
+    }
+```
+
+4. Reload application. Make sure your are running it in test mode:
+
+```//html
+//index.html
+<script type="text/javascript" src="jmvc/include.js?tango_webapp,test"></script>
+```
