@@ -96,6 +96,7 @@ new Test.Functional('devices_tree_test', {
     test_open: function () {
         webix.ui({
             view: 'window',
+            id: 'devices-tree-test-window',
             body: {
                 view: 'devices_tree',
                 id: 'devices-tree-test',
@@ -105,7 +106,12 @@ new Test.Functional('devices_tree_test', {
             }
         }).show();
 
-        this.assert_not($$('devices-tree-test').isVisible());
+        this.assert($$('devices-tree-test').isVisible());
+    },
+    //Do some tests
+    test_close: function () {
+        $$('devices-tree-test-window').destructor();
+        this.assert_not($$('device-panel-test'));
     }
 ```
 
