@@ -2,7 +2,13 @@
 
 1. Go to index.html and download webix library:
 
+![Download webix](images/download-webix.png)
 
+2. Once downloaded go to project structure (_File_->_Project structure_); choose _Global libraries_ and attach webix_debug to module with your application:
+
+![Attach webix](images/attach-webix.png)
+
+ 
 
 # How to add new webix component
 
