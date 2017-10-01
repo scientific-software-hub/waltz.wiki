@@ -31,11 +31,18 @@ MVC.Object.extend(TangoWebapp.ui, {
 ```javascript
 /** @module DevicesTree*/
 (function(){
-
+    //it is better to assign protoUI to a variable to ease navigation in project structure tab, see below
+    /**
+     * @type {webix.protoUI}
+     */
     var devices_tree = webix.protoUI({...})
 
 })();
 ```
+
+With protoUIs assigned to variables _Structure_ tab gives an easy way to navigate between protoUIs:
+
+![Structure](images/structure-tab.png)
 
 # How to properly initialize a new component
 
