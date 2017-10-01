@@ -1,3 +1,9 @@
+# How to resolve webix in IDEA
+
+1. Go to index.html and download webix library:
+
+
+
 # How to add new webix component
 
 1. create new file in `resources/tango_webapp` e.g. `resources/tango_webapp/device_tree.js`
