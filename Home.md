@@ -142,3 +142,30 @@ new Test.Functional('devices_tree_test', {
 <script type="text/javascript" src="jmvc/include.js?tango_webapp,test"></script>
                                                                  ^------------//
 ```
+
+# How to test app in production mode
+
+1. Build the app, from the project root execute gradle command:
+
+```console
+$> gradle prepareWar
+```
+
+The _good_ output is:
+
+```console
+...
+<<<<<< Compiler output end.
+Compressed to 'apps/tango_webapp/production.js'.
+Executing compiler with arguments: [--js, resources/tango_webapp/logger_view.js, --js, resources/tango_webapp/dashboard.js, --js, resources/tango_webapp/devices_tree.js, --js, resources/tango_webapp/spectrum_plot.js, --js, resources/tango_webapp/image_plot.js, --js, resources/tango_webapp/test_device_panel.js, --js, resources/tango_webapp/device_view.js, --js, resources/tango_webapp/device_properties_view.js, --js, resources/tango_webapp/device_polling_view.js, --js, resources/tango_webapp/device_events_view.js, --js, resources/tango_webapp/device_attributes_config_view.js, --js, resources/tango_webapp/device_logging_view.js, --js, resources/tango_webapp/device_monitor_view.js, --js_output_file, apps/tango_webapp/webix.js]
+Compressed to 'apps/tango_webapp/webix.js'.
+:prepareWar
+
+BUILD SUCCESSFUL
+
+Total time: 11.414 secs
+$>
+```
+
+2. Define a new artifact in _File_->_Project Structure_:
+
