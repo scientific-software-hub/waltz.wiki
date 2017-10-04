@@ -169,3 +169,9 @@ $>
 
 2. Define a new artifact in _File_->_Project Structure_:
 
+![artifact](images/artifact.png)
+
+Add a new artifact (Web application exploded) (1); Name it (2) and add _build_ (created by gradle command) as a directory content (3)
+
+3. _Run_->_Edit configurations_->_Tomcat_ switch to deployment tab and add newly created artifact, specify context:
+
