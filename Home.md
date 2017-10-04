@@ -175,3 +175,4 @@ Add a new artifact (Web application exploded) (1); Name it (2) and add _build_ (
 
 3. _Run_->_Edit configurations_->_Tomcat_ switch to deployment tab and add newly created artifact, specify context:
 
+![deployment](images/deployment.png)
