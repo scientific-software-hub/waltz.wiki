@@ -1,3 +1,11 @@
+# How TangoWebapp is organized
+
+1. TangoWebapp implemented using layers architecture:
+
+![architecture](images/architecture_layers.png)
+
+Basically there are 3 layers (from bottom to top): transport; models; UI. Lower layer does not know anything about layers ontop of it, but it sends events via OpenAjax hub. Higher layers talks to the lower ones via API calls.
+
 # How to resolve webix in IDEA
 
 1. Go to index.html and download webix library:
