@@ -1,10 +1,12 @@
 # How TangoWebapp is organized
 
-1. TangoWebapp implemented using layers architecture:
+1. TangoWebapp is implemented using layers architecture:
 
 ![architecture](images/architecture_layers.png)
 
-Basically there are 3 layers (from bottom to top): transport; models; UI. Lower layer does not know anything about layers ontop of it, but it sends events via OpenAjax hub. Higher layers talks to the lower ones via API calls.
+Basically there are 3 layers (from bottom to top): transport; models; UI. Lower layer does not know anything about layers ontop of it, it sends events via OpenAjax hub. Higher layers talks to the lower ones via API calls.
+
+UI is implemented using concept of _smart components_. These are rich components build ontop of Webix components. Each UI component is completely standalone.
 
 # How to resolve webix in IDEA
 
