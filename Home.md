@@ -8,6 +8,8 @@ Basically there are 3 layers (from bottom to top): transport; models; UI. Lower 
 
 UI is implemented using concept of _smart components_. These are rich components build ontop of Webix components. Each UI component is completely standalone.
 
+2. TangoWebapp is divided into Platform and Application parts. While Application is a specific part of the application, Platform is a generic one and can be used as a base for other applications built ontop of Tango REST API. Platform provides basic UI, errors handling etc
+
 # How to resolve webix in IDEA
 
 1. Go to index.html and download webix library:
