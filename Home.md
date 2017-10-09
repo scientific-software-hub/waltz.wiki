@@ -98,6 +98,36 @@ $init: function(config){
 }
 ```
 
+# How to handle OpenAjax events
+
+1. Extend your webix component with _TangoWebapp.mixin.OpenAjaxListener_
+
+```javascript
+var my_component = webix.protoUI({
+  ...
+}, TangoWebapp.mixin.OpenAjaxListener,webix.ui.view)
+```
+
+2. Define handlers:
+
+```javascript
+var my_component = webix.protoUI({
+  do:function(){ 
+    console.log("my_compnent does this!");
+  },
+  defaults: {
+    on: {
+      "tangowebapp.user_context.init subscribe":function(event){
+          var self = event.controller;// obtain a reference to this object i.e. this component
+          self.do();
+      }
+    }
+  }
+}, TangoWebapp.mixin.OpenAjaxListener,webix.ui.view)
+```
+
+Full list of events will be published in the documentation soon.
+
 # How to do test driven development
 
 JavaScriptMVC provides testing facility. Tests can be unit or functional.
