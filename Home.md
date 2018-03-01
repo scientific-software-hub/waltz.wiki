@@ -62,7 +62,7 @@ With protoUIs assigned to variables _Structure_ tab gives an easy way to navigat
 
 ```javascript
 //controllers/tango_webapp/main_controller.js
-"platform_context.create subscribe": function (event) {
+"tango_webapp.initialize subscribe": function (event) {
   // event.data contains fully properly initialized PlatformContext model
   var platform_context = event.data;
   webix.ui({
