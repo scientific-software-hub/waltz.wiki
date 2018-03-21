@@ -1,3 +1,7 @@
+# Installation
+
+...
+
 # How TangoWebapp is organized
 
 TangoWebapp is implemented using layers architecture:
