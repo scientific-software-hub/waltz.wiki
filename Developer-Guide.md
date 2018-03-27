@@ -11,7 +11,7 @@ step by step + explanation
 
 ## PlatformContext 
 
-PlatformContext is a globally available reference. As for v0.3 it contains references to 
+PlatformContext is a globally available object. As for v0.3 it contains references to 
 
  - UserContext and UserContextController
  - TangoRestApi -- REST API model
