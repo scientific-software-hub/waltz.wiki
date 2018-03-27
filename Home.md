@@ -1,6 +1,8 @@
 # Installation
 
-...
+For installation instructions lease refer to tango-controls tutorials: [how to install TangoWebapp](http://tango-controls.readthedocs.io/en/latest/tutorials-and-howtos/tutorials/install-tango-webapp.html)
+
+
 
 # How TangoWebapp is organized
 
