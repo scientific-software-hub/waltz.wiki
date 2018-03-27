@@ -1,8 +1,15 @@
 # Developer Guide
 
-## Short introduction into JMVC
+## Short introduction into JSMVC
 
-...
+app.js and include
+
+controllers/models/views/resources
+
+testing
+
+production mode
+
 
 ## Implementing new widget
 
