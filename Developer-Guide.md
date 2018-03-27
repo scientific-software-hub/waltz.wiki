@@ -1,5 +1,9 @@
 # Developer Guide
 
+## Short introduction into JMVC
+
+...
+
 ## Implementing new widget
 
 step by step + explanation
