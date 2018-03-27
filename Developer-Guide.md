@@ -32,8 +32,29 @@ Such storage can be a dedicated service that follows very simple API:
 
 `POST url?id=user_name&data=data`, where _data_ is a base64 encoded stringified JSON value of the UserContext instance to overwrite the stored data or null to delete the data 
 
+Once such storage has been deployed you need to refer to it. For this set _url_ field of the TangoRemoteStorage model:
 
+```javascript
+TangoRemoteStorage.url = http://my-host/my-storage
+```
 
+The later script can be placed in an arbitrary resource file:
+
+```
+..
+ |-resources
+    |-custom_storage.js
+
+```
+
+and then applied in the app.js file:
+
+```javascript
+//apps/tango_webapp.js
+
+include.resources('custom_storage')
+
+```
 
 ## Platform API
 
@@ -107,151 +128,4 @@ With protoUIs assigned to variables _Structure_ tab gives an easy way to navigat
 }
 ```
 
-2. In your component define __ui_ and _$init_ functions:
-
-```javascript
-//resources/tango_webapp/devices_tree.js
-
-
-/**
- * This function returns ui definition for this component. It can be of any complexity
- * 
- * @private
- */
-_ui:function(){
-  return {
-    template: 'ui'
-  };
-},
-/**
- * @param {Object} config a configuration object passed to webix.ui function call
- */
-$init: function(config){
-    webix.extend(config, this._ui());//attach our custom UI to this component
-
-    //config.context is a platform_context passed from main_controller, see above
-}
-```
-
-# How to handle OpenAjax events
-
-1. Extend your webix component with _TangoWebapp.mixin.OpenAjaxListener_
-
-```javascript
-var my_component = webix.protoUI({
-  ...
-}, TangoWebapp.mixin.OpenAjaxListener,webix.ui.view)
-```
-
-2. Define handlers:
-
-```javascript
-var my_component = webix.protoUI({
-  do:function(){ 
-    console.log("my_compnent does this!");
-  },
-  defaults: {
-    on: {
-      "tangowebapp.user_context.init subscribe":function(event){
-          var self = event.controller;// obtain a reference to this object i.e. this component
-          self.do();
-      }
-    }
-  }
-}, TangoWebapp.mixin.OpenAjaxListener,webix.ui.view)
-```
-
-Full list of events will be published in the documentation soon.
-
-# How to do test driven development
-
-JavaScriptMVC provides testing facility. Tests can be unit or functional.
-
-## Functional
-
-1. Create functional test using command line tool:
-
-`$/tango_webapp> ./jmvcc jmvc/generate/test functional devices_tree`
-
-This creates file in `test/functional`. Move it into `tango_webapp` if required.
-
-2. Add newly created test:
-
-```javascript
-//apps/tango_webapp/test.js
-
-include.functional_test(
-  "tango_webapp/devices_tree"
-);
-```
-
-3. Now add some tests:
-
-```javascript
-//test/functional/tango_webapp/devices_tree_test.js
-new Test.Functional('devices_tree_test', {
-    test_open: function () {
-        webix.ui({
-            view: 'window',
-            id: 'devices-tree-test-window',
-            body: {
-                view: 'devices_tree',
-                id: 'devices-tree-test',
-                //PlatformContext is created automatically during tests setup
-                //see test/setup.js
-                context: PlatformContext  
-            }
-        }).show();
-
-        this.assert($$('devices-tree-test').isVisible());
-    },
-    //Do some tests
-    test_close: function () {
-        $$('devices-tree-test-window').destructor();
-        this.assert_not($$('device-panel-test'));
-    }
-```
-
-4. Reload application. Make sure your are running it in test mode:
-
-```//html
-//index.html
-<script type="text/javascript" src="jmvc/include.js?tango_webapp,test"></script>
-                                                                 ^------------//
-```
-
-# How to test app in production mode
-
-1. Build the app, from the project root execute gradle command:
-
-```console
-$> gradle prepareWar
-```
-
-The _good_ output is:
-
-```console
-...
-<<<<<< Compiler output end.
-Compressed to 'apps/tango_webapp/production.js'.
-Executing compiler with arguments: [--js, resources/tango_webapp/logger_view.js, --js, resources/tango_webapp/dashboard.js, --js, resources/tango_webapp/devices_tree.js, --js, resources/tango_webapp/spectrum_plot.js, --js, resources/tango_webapp/image_plot.js, --js, resources/tango_webapp/test_device_panel.js, --js, resources/tango_webapp/device_view.js, --js, resources/tango_webapp/device_properties_view.js, --js, resources/tango_webapp/device_polling_view.js, --js, resources/tango_webapp/device_events_view.js, --js, resources/tango_webapp/device_attributes_config_view.js, --js, resources/tango_webapp/device_logging_view.js, --js, resources/tango_webapp/device_monitor_view.js, --js_output_file, apps/tango_webapp/webix.js]
-Compressed to 'apps/tango_webapp/webix.js'.
-:prepareWar
-
-BUILD SUCCESSFUL
-
-Total time: 11.414 secs
-$>
-```
-
-2. Define a new artifact in _File_->_Project Structure_:
-
-![artifact](images/artifact.png)
-
-Add a new artifact (Web application exploded) (1); Name it (2) and add _build_ (created by gradle command) as a directory content (3)
-
-3. _Run_->_Edit configurations_->_Tomcat_ switch to deployment tab and add newly created artifact, specify context:
-
-![deployment](images/deployment.png)
-
-4. Run or restart Tomcat popup your browser and point it to _localhost:8080/TangoWebappProduction_. You are now see the app in production mode.
+2. In your component define __ui
