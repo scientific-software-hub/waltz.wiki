@@ -24,7 +24,16 @@ UserContext contains data relevant to a user of TangoWebapp. As for v0.3 UserCon
 
 ### External storage
 
-By default TangoWebapp comes with an embedded in-memory server side storage for the UserContext. This means that all the data will be lost if app is restarted.
+By default TangoWebapp comes with an embedded in-memory server side storage for the UserContext. This means that all the data will be lost if app is restarted. However it is very easy to implement a permanent storage.
+
+Such storage can be a dedicated service that follows very simple API:
+
+`GET url?id=user_name` returns base64 encoded stringified JSON UserContext instance
+
+`POST url?id=user_name&data=data`, where _data_ is a base64 encoded stringified JSON value of the UserContext instance to overwrite the stored data or null to delete the data 
+
+
+
 
 ## Platform API
 
