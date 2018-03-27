@@ -11,10 +11,20 @@ step by step + explanation
 
 ## UserContext
 
-Customizing
+UserContext contains data relevant to a user of TangoWebapp. As for v0.3 UserContext contains the following information:
 
-External storage
+ - user name
+ - rest url -- REST API entry point URL aka _http://localhost:10001_
+ - tango hosts -- a number of tango hosts entered by the user via tango hosts widget
+ - device filters -- a number of device filters entered by the user via device filters widget
+
+### Customizing
+
 ...
+
+### External storage
+
+By default TangoWebapp comes with an embedded in-memory server side storage for the UserContext. This means that all the data will be lost if app is restarted.
 
 ## Platform API
 
