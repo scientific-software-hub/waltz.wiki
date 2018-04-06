@@ -16,3 +16,7 @@ UI is implemented using concept of _smart components_. These are rich components
 
 TangoWebapp is divided into Platform and Application parts. While Application is a specific part of the application, Platform is a generic one and can be used as a base for other applications are built ontop of Tango REST API. Platform provides basic UI, errors handling etc
 
+# How Data Sync is organized
+
+![data_sync](images/data_sync.png)
+
