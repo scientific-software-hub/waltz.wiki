@@ -38,7 +38,7 @@ UserContext contains data relevant to a user of TangoWebapp. As for v0.3 UserCon
 
 ### Customizing
 
-...
+Use **ext** field. For instance, attrs_monitor_view
 
 ### External storage
 
