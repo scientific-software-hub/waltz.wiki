@@ -30,6 +30,8 @@
 - is updated only when visible
 - limitation devices number ??? (~10)
 - status icon
+- readonly (writing attributes in device control panel); 
+- device control panel updates automatically when attribute is selected in the list
 
 ## Devices tree context menu
 
