@@ -64,4 +64,18 @@
 - user name (opens settings)
 - log out
 
+# Advanced features
+
+## Scripting console
+
+### read attribute
+
+```javascript
+return PlatformContext.rest.fetchHost('localhost:10000')
+  .then(host => host.fetchDevice('sys/tg_test/1'))
+  .then(device => device.fetchAttr('double_scalar'))
+  .then(attr => attr.read())
+  .then(value => value.value)
+```
+
 
