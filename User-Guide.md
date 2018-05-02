@@ -26,6 +26,8 @@ __NOTE__ Tango host must be selected prior adding devices, just click on the des
 
 3. In the `Tango Server Wizard` widget fill in the required data
 
+__NOTE__ Devices tree updates when new tango_host is added
+
 ## Device filters
 
 - 
