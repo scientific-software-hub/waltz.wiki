@@ -7,7 +7,7 @@
 
 ## Add new Tango host
 
-1. Open Settings tab
+1. Open __Settings__ tab
 2. In the `Tango host` widget type new tango host {host}:{port}
 3. Click on `+` button 
 
@@ -17,7 +17,14 @@ __NOTE__ Devices tree updates when new tango_host is added
 
 ## Add devices to Tango host
 
-- restart device using admin server
+1. Open __Settings__ tab
+2. In the `Tango Server Wizard` widget fill in the required data
+
+[TODO image]
+
+__NOTE__ Tango host must be selected prior adding devices, just click on the desired Tango host in `Tango hosts` widget
+
+3. In the `Tango Server Wizard` widget fill in the required data
 
 ## Device filters
 
