@@ -67,11 +67,11 @@
 
 # Advanced features
 
+## Change Tango REST API URL
+
+1. Open Settings tab
+
 ## Scripting console
-
-### Change Tango REST API URL
-
-
 
 ### read attribute
 
