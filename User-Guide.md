@@ -20,7 +20,7 @@ __NOTE__ Devices tree updates when new tango_host is added
 1. Open __Settings__ tab
 2. In the `Tango Server Wizard` widget fill in the required data
 
-[TODO image]
+![TODO image](images/server_wizard.png)
 
 __NOTE__ Tango host must be selected prior adding devices, just click on the desired Tango host in `Tango hosts` widget
 
