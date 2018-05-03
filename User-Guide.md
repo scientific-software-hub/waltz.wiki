@@ -3,7 +3,7 @@
 //TODO explain interface
 
 
-
+# How tos...
 
 ## Add new Tango host
 
@@ -43,7 +43,7 @@ __NOTE__ this filter affects the way TangoWebapp fetches devices from the Tango 
 
 __NOTE__ this filter may contain several values, they will be merged
 
-## Devices tree filter
+## How to filter Devices tree
 
 Devices tree filter is just a simple text filter that filters the tree by the text e.g. _"sys"_ or _"tg"_. This does not affect interaction with the server.
 
