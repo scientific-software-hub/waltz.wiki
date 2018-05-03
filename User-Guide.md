@@ -25,16 +25,28 @@ __NOTE__ Devices tree updates when new tango_host is added
 __NOTE__ Tango host must be selected prior adding devices, just click on the desired Tango host in `Tango hosts` widget
 
 3. In the `Tango Server Wizard` widget fill in the required data
+4. Click `Create new Tango devices...` button
 
 __NOTE__ Devices tree updates when new tango_host is added
 
-## Device filters
+## Set devices filters
 
-- 
+1. Open __Settings__ tab
+
+2. Set desired Tango devices filter e.g. _"sys/*/*"_ or _"sys/tg_test/*"_
+
+3. Click `Apply filters` button
+
+![Devices filter](images/devices_filter.png)
+
+__NOTE__ this filter affects the way TangoWebapp fetches devices from the Tango REST server i.e. it fetches only non-filtered devices.
+
+__NOTE__ this filter may contain several values, they will be merged
 
 ## Devices tree filter
 
-- difference with devices filter from settings
+Devices tree filter is just a simple text filter that filters the tree by the text e.g. _"sys"_ or _"tg"_. This does not affect interaction with the server.
+
 
 ## Devices tree switch to device tree (attrs, cmds, pipes)
 
