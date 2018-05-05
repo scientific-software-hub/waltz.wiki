@@ -21,16 +21,22 @@ On the left — REST API request status (shows current request to the Tango REST
 * done — response from Tango REST Server have been successfully received;
 * failed — no response or it has an error.
 
-On the right bottom corner you will find user's actions log (PICT), errors log (PICT) and link to the applications' GitHub repository (PICT).
+On the right bottom corner you will find user's actions log (![users_log_icon](images/users_log_icon.png)
+), errors log (![errors_log_icon](images/errors_log_icon.png)) and link to the applications' GitHub repository (![github_icon](images/github_icon.png)).
 
 # Left panel
 ### Devices tree widget
 
-http — Tango REST API URL (the entry point, connected with Tango);
-ip — Tango host (in this application it is a container of devices);
-dserver, earth... — domains, catalog of families within one tango host;
-DataBaseds — family - catalog of devices; 
-1 — device.
+(![rest_icon](images/rest_icon.png)) — Tango REST API URL (the entry point, connected with Tango);
+
+(![host_icon](images/host_icon.png)) — Tango host (in this application it is a container of devices);
+
+(![domain_icon](images/domain_icon.png)) — domains, catalog of families within one tango host;
+
+(![family_icon](images/family_icon.png)) — family - catalog of devices;
+ 
+(![device_icon](images/device_icon.png)) — device.
+
 
 _Exercise_: 
 ```
@@ -48,7 +54,7 @@ Write “tg” in filter box.
 ### Context menu
 Right click on the device and you open a context menu.
 * Configure - opens a new tab with device configuration.
-* Monitor – opens a new tab with all the device's attributes. Scalar attributes will be listed in the table where you can plot them clicking on the plot icon (PICT). Each Spectrum and Image attribute will have its own tab. 
+* Monitor – opens a new tab with all the device's attributes. Scalar attributes will be listed in the table where you can plot them clicking on the plot icon (![plot_icon](images/plot_icon.png)). Each Spectrum and Image attribute will have its own tab. 
 * Delete – delete the device.
 
 _Exercise_: 
@@ -168,7 +174,7 @@ press “Apply”
 ```
 
 ### Scripting tab
-You can write and execute javascripts here. “Scripts” block shows the names of javascript files you have. If you want to create a new javascript file, type the name of your future file in “Script name” field and your code in “Script code”. When click on run (PICT) button in the left bottom your script is automatically saved but you must fill Script name first!The result of the scritp is shown in “Script output” box. Of course, you can delete your script clicking on (PICT). To change the script – select needed one from the “Scripts” block.
+You can write and execute javascripts here. “Scripts” block shows the names of javascript files you have. If you want to create a new javascript file, type the name of your future file in “Script name” field and your code in “Script code”. When click on run (![run_icon](images/run_icon.png)) button in the left bottom your script is automatically saved but you must fill Script name first!The result of the scritp is shown in “Script output” box. Of course, you can delete your script clicking on (![trash_icon](images/trash_icon.png)). To change the script – select needed one from the “Scripts” block.
 
 _Exercise_: 
 ``` 
