@@ -119,7 +119,8 @@ You can add any attributes from any devices to the Dashboard using context menu 
 _Exercise_: 
 ```
 Open “my_test_device” in Device tree. 
-Choose “Double Scalar” in Attributes and add it to Dashboard using context menu. To plot the scalar attribute click on the plot icon.
+Choose “Double Scalar” in Attributes and add it to Dashboard using context menu. 
+To plot the scalar attribute click on the plot icon.
 Select attribute “short_image_ro” and add it to monitor using context menu. 
 Select “doble_spectrum_ro” and add it to Dashboard using context menu. 
 ```
