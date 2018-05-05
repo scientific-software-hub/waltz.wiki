@@ -53,7 +53,8 @@ Right click on the device and you open a context menu.
 
 _Exercise_: 
 ```
-Go “sys” → “tg_test” → “my_test_device”  and choose “Monitor” from the context menu.
+Go “sys” → “tg_test” → “my_test_device”.
+Choose “Monitor” from the context menu.
 ```
 
 ### Device monitor
