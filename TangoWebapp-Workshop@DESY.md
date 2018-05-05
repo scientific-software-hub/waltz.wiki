@@ -114,7 +114,8 @@ This means that Tango device is not exported.
 
 _Exercise_: 
 ```
-Select any attribute or command or pipe, this also selects it in the Device control panel.
+Select any attribute or command or pipe, 
+this also selects it in the Device control panel.
 ```
 
 # Main view
