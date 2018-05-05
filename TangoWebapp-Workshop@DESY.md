@@ -27,15 +27,15 @@ On the right bottom corner you will find user's actions log (![users_log_icon](i
 # Left panel
 ### Devices tree widget
 
-(![rest_icon](images/rest_icon.png)) — Tango REST API URL (the entry point, connected with Tango);
+![rest_icon](images/rest_icon.png) — Tango REST API URL (the entry point, connected with Tango);
 
-(![host_icon](images/host_icon.png)) — Tango host (in this application it is a container of devices);
+![host_icon](images/host_icon.png) — Tango host (in this application it is a container of devices);
 
-(![domain_icon](images/domain_icon.png)) — domains, catalog of families within one tango host;
+![domain_icon](images/domain_icon.png) — domains, catalog of families within one tango host;
 
-(![family_icon](images/family_icon.png)) — family - catalog of devices;
+![family_icon](images/family_icon.png) — family - catalog of devices;
  
-(![device_icon](images/device_icon.png)) — device.
+![device_icon](images/device_icon.png) — device.
 
 
 _Exercise_: 
