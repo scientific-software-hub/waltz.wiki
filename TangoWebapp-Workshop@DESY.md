@@ -129,7 +129,8 @@ Open “my_test_device” in Device tree.
 Choose “Double Scalar” in Attributes and add it to Dashboard using context menu. 
 To plot the scalar attribute click on the plot icon.
 Select attribute “short_image_ro” and add it to monitor using context menu. 
-Select “doble_spectrum_ro” and add it to Dashboard using context menu. 
+Select “double_spectrum_ro” and add it to Dashboard using context menu. 
+Refresh the page
 ```
 
 ### Settings tab
@@ -208,10 +209,11 @@ Write – writes a new value in the attribute. If you change the value by writin
 _Exercise_: 
 ``` 
 Select “my_test_device”;
-select “double_scalar_w” attribute in the list of attributes;
+select “double_scalar” attribute in the list of attributes;
 click “Plot”;
 in the text field next to “Write” button enter 100 and click “Write” button;
 click “Plot”;
+click “Plot.Hist”;
 ```
 
 ### Commands tab
