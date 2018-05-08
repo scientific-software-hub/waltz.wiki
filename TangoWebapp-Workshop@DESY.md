@@ -188,7 +188,7 @@ Press “ctrl+enter” to execute the script or click execute button
 Script name: readAttribute
 Script code:
 return PlatformContext.rest.fetchHost('localhost:10000')
-  .then(host => host.fetchDevice('sys/tg_test/my_test_device'))
+  .then(host => host.fetchDevice('sys/tg_test/1'))
   .then(device => device.fetchAttr('double_scalar'))
   .then(attr => attr.read())
   .then(value => value.value)
