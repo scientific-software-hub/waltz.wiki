@@ -5,8 +5,9 @@ __If you use Windows__, visit Tango docs page with [Waltz (ex. TangoWebapp) inst
 __If you use Linux__, follow next steps.
 
 1. Download _.jar_ file of _mTangoREST.server_. Save it in folder where you keep your _.exe_ files, e.g. /home/username/bin, near to the _.jar_ (possibly where Starter device can find it).
-2. Create a bash script with the name _"TangoRestServer"_ (this name is important for the future integration with Astor and other Tango tools) and put there
-```
+2. Create a bash script with the name __TangoRestServer__ (this name is important for the future integration with Astor and other Tango tools) and put there
+
+```bash
 #!/bin/bash
 
 echo "Using TANGO_HOST=$TANGO_HOST"
@@ -44,7 +45,9 @@ $> ./startup.sh
 
 Get an error because have to connect to Tango Controls.
 
-5. Set a valid Tango Host. Go to _Setting tab_ in Waltz -> Tango hosts box -> put you Tango host name -> press "+".
+5. Set a valid Tango Host. In Waltz go to _Setting_ tab -> _Tango hosts_ box -> put your Tango host -> press "+".
+
+![add tango host](images/client_15.png)
 
 # IDE Setup
 
