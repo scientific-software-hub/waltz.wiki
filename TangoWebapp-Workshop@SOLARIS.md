@@ -95,11 +95,27 @@ Add a new artifact "+" -> _Web Application: Exploded_ and add **tango-webapp** a
 
 ![](images/ide_3.png)
 
-4. Once new project has been created let's setup Apache Tomcat. Select Run -> Edit configurations...
+4. Once new project has been created let's setup Apache Tomcat. Select _Run_ -> _Edit configurations..._
 
+Add a new local Tomcat run configuration:
 
+![](images/ide_1.png)
 
+Setup a new Tomcat application server - just add Apache Tomcat root folder (the one you extracted in [I. mTangoREST.server installation guide](https://github.com/tango-controls/tango-webapp/wiki/TangoWebapp-Workshop@SOLARIS#i-mtangorestserver-installation-guide))
 
+![](images/ide_2.png)
+
+Next you need to add TangoWebapp artifact: open _Deployment_ tab and add artifact:
+
+![](images/ide_4.png)
+
+Finally choose _Update classes and resources_ on _Frame deactivation_:
+
+![](images/ide_5.png)
+
+the later will allow source update on fly i.e. changes to _.js_ files will be fetched by Tomcat automatically once you switch to the browser.
+
+Now IntelliJ IDEA is ready for development
 
 ## 2. Implementing simple custom Dashboard
 
