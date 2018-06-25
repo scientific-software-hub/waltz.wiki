@@ -44,7 +44,7 @@ $> ./startup.sh
 
 Get an error because have to connect to Tango Controls.
 
-5. Set valid Tango Host. Go to Setting tab in Waltz -> Tango hosts box -> put you Tango host name -> press "+".
+5. Set a valid Tango Host. Go to _Setting tab_ in Waltz -> Tango hosts box -> put you Tango host name -> press "+".
 
 # IDE Setup
 
