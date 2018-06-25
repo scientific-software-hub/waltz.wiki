@@ -3,6 +3,11 @@
 1. Install OpenJDK-8. For Debian/Ubuntu:
 ```
 $> sudo apt-get install openjdk-8-jdk
+...
+$> java -version
+openjdk version "1.8.0_162"
+OpenJDK Runtime Environment (build 1.8.0_162-8u162-b12-1~bpo8+1-b12)
+OpenJDK 64-Bit Server VM (build 25.162-b12, mixed mode)
 ```
 
 # I. mTangoREST.server installation guide
