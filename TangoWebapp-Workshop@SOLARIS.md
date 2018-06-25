@@ -15,10 +15,7 @@ echo "Using TANGO_HOST=$TANGO_HOST"
 USERNAME=`whoami`
 echo "Using USERNAME=$USERNAME"
 
-INSTANCE_NAME=$1
-echo "Using INSTANCE_NAME=$INSTANCE_NAME"
-
-#-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005
+#enable debug
 JAVA_OPTS="-Xmx4G -Xshare:off -XX:+UseG1GC -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5009"
 echo "Using JAVA_OPTS=$JAVA_OPTS"
 
@@ -33,7 +30,7 @@ echo "Using JAVA_OPTS=$JAVA_OPTS"
 
 1. Download and extract [Apache Tomcat 8.5.31](https://tomcat.apache.org/download-80.cgi#8.5.31) (_.zip_ – for Windows, _.tar.gz_ – for Linux) in you folder with REST.
 
-2. Download _.war_ file of [Waltz](https://github.com/tango-controls/tango-webapp/releases) in /apache-tomcat-8.5.31/webapps/
+2. Download _.war_ file of [Waltz v0.4.2](https://github.com/tango-controls/tango-webapp/releases/download/v0.4.2/TangoWebapp.war) into /home/user/bin/apache-tomcat-8.5.31/webapps/
 
 3. Start Tomcat in Terminal
 ```
