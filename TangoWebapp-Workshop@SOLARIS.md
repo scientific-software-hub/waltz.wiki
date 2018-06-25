@@ -118,7 +118,7 @@ Set context - this is what defines URL at which Waltz will be accessible e.g. `h
 
 ![](images/ide_6.png)
 
-Finally choose _Update classes and resources_ on _Frame deactivation_:
+Finally switch back to _Server_ tab and choose _Update classes and resources_ on _Frame deactivation_:
 
 ![](images/ide_5.png)
 
