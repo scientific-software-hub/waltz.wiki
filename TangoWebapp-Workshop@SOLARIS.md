@@ -75,6 +75,6 @@ Get an error because have to connect to Tango Controls.
 
 
 - - - - - - - - - - - - - - - - - -
-More information:
+## More information:
 
 Tango Controls docs - [Tango REST API](http://tango-controls.readthedocs.io/en/latest/development/advanced/rest-api.html)
