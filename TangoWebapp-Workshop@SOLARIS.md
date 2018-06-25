@@ -105,7 +105,7 @@ Setup a new Tomcat application server - just add Apache Tomcat base folder (the 
 
 ![](images/ide_2.png)
 
-Next you need to add TangoWebapp artifact: open _Deployment_ tab and add artifact:
+Next you need to add TangoWebapp artifact to Tomcat: open _Deployment_ tab and add artifact:
 
 ![](images/ide_4.png)
 
