@@ -43,7 +43,7 @@ $> ./startup.sh
 
 Get an error because have to connect to Tango Controls.
 
-5. Set a valid Tango Host. In Waltz go to _Setting_ tab -> _Tango hosts_ box -> put your Tango host -> press "+".
+5. Set a valid Tango Host. In Waltz go to _Setting_ tab (1) -> _Tango hosts_ box -> put your Tango host -> press "+" (2)
 
 ![add tango host](images/client_15.png)
 
