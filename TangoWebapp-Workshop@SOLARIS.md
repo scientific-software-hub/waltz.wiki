@@ -109,6 +109,10 @@ Next you need to add TangoWebapp artifact to Tomcat: open _Deployment_ tab and a
 
 ![](images/ide_4.png)
 
+Set context - this is what defines URL at which Waltz will be accessible e.g. `http://localhost:8080/WaltzDev`:
+
+![](images/ide_6.png)
+
 Finally choose _Update classes and resources_ on _Frame deactivation_:
 
 ![](images/ide_5.png)
@@ -119,7 +123,14 @@ Now IntelliJ IDEA is ready for development
 
 ## 2. Implementing simple custom Dashboard
 
+In this section we will first develop a new widget (Dashboard) and integrate it into Waltz. Next we will create a small custom application with this dashboard.
 
+1. Create new _.js_ file in resources/tango_webapp and name it **my_dashboard.js**
+
+2. Copy'n'Paste the following code into the newly created file:
+
+```javascript
+```
 
 
 
