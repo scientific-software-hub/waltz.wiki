@@ -113,7 +113,7 @@ Finally choose _Update classes and resources_ on _Frame deactivation_:
 
 ![](images/ide_5.png)
 
-the later will allow source update on fly i.e. changes to _.js_ files will be fetched by Tomcat automatically once you switch to the browser.
+the later will allow source update on the fly i.e. changes to _.js_ files will be fetched by Tomcat automatically once you switch to the browser.
 
 Now IntelliJ IDEA is ready for development
 
