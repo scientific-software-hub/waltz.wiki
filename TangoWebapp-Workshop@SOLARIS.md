@@ -22,9 +22,18 @@ echo "Using JAVA_OPTS=$JAVA_OPTS"
 /usr/bin/java -jar $JAVA_OPTS -DTANGO_HOST=$TANGO_HOST /home/$USERNAME/bin/mtangorest.server-rc4-2.7.jar -nodb -dlist test/rest/0
 ```
 
-3. To make this file executable, in Terminal go to the folder and execute `chmod 777 TangoRestServer`.
-4. Start Tango REST Server by  `./TangoRestServer`
-5. To test, open new Terminal and execute `curl -u "tango-cs:tango" http://localhost:10001/tango/rest/rc4`
+3. To make this file executable, in Terminal go to the folder and execute
+```
+$> chmod 777 TangoRestServer
+```
+4. Start Tango REST Server by
+```
+$> ./TangoRestServer
+```
+5. To test, open new Terminal and execute
+```
+curl -u "tango-cs:tango" http://localhost:10001/tango/rest/rc4
+```
 
 # II. Waltz (ex. TangoWebapp) installation guide
 
