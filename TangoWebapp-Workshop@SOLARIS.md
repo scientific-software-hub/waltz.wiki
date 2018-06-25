@@ -101,7 +101,7 @@ Add a new local Tomcat run configuration:
 
 ![](images/ide_1.png)
 
-Setup a new Tomcat application server - just add Apache Tomcat root folder (the one you extracted in [I. mTangoREST.server installation guide](https://github.com/tango-controls/tango-webapp/wiki/TangoWebapp-Workshop@SOLARIS#i-mtangorestserver-installation-guide))
+Setup a new Tomcat application server - just add Apache Tomcat base folder (the one you extracted in [I. mTangoREST.server installation guide](https://github.com/tango-controls/tango-webapp/wiki/TangoWebapp-Workshop@SOLARIS#i-mtangorestserver-installation-guide))
 
 ![](images/ide_2.png)
 
