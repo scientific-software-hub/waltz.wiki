@@ -4,7 +4,49 @@ __If you use Windows__, visit Tango docs page with [Waltz (ex. TangoWebapp) inst
 
 __If you use Linux__, follow next steps.
 
-1. Download .jar file of [mTangoREST.server](https://github.com/ingvord/mtangorest.server/releases/tag/mtangorest.server-rc4-2.7). Save it in folder where you keep your .exe files, e.g. /home/username/bin.
+1. Download _.jar_ file of _mTangoREST.server_. Save it in folder where you keep your _.exe_ files, e.g. /home/username/bin, near to the _.jar_ (possibly where Starter device can find it).
+2. Create a bash script with the name _"TangoRestServer"_ (this name is important for the future integration with Astor and other Tango tools) and put there
+```
+#!/bin/bash
+
+echo "Using TANGO_HOST=$TANGO_HOST"
+
+USERNAME=`whoami`
+echo "Using USERNAME=$USERNAME"
+
+INSTANCE_NAME=$1
+echo "Using INSTANCE_NAME=$INSTANCE_NAME"
+
+#-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005
+JAVA_OPTS="-Xmx4G -Xshare:off -XX:+UseG1GC -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5009"
+echo "Using JAVA_OPTS=$JAVA_OPTS"
+
+/usr/bin/java -jar $JAVA_OPTS -DTANGO_HOST=$TANGO_HOST /home/$USERNAME/bin/mtangorest.server-rc4-2.7.jar -nodb -dlist test/rest/0
+```
+
+3. To make this file executable, in Terminal go to the folder and execute `chmod 777 TangoRestServer`.
+4. Start Tango REST Server by  `./TangoRestServer`
+5. To test, open new Terminal and execute `curl -u "tango-cs:tango" http://localhost:10001/tango/rest/rc4`
+
+# Waltz (ex. TangoWebapp) installation guide  
+1. Download and extract [Apache Tomcat 8.5.31](https://tomcat.apache.org/download-80.cgi#8.5.31) (_.zip_ – for Windows, _.tar.gz_ – for Linux) in you folder with REST.
+
+2. Download _.war_ file of [Waltz](https://github.com/tango-controls/tango-webapp/releases) in /apache-tomcat-8.5.31/webapps/
+
+3. Start Tomcat in Terminal
+```
+$> cd apache-tomcat-8.5.31/bin/
+$> ./startup.sh 
+```
+4. Open browser and go to http://localhost:8080/TangoWebapp
+* login: tango-cs
+* pass: tango
+
+Get an error because have to connect to Tango Controls.
+
+5. Set valid Tango Host. Go to Setting tab in Waltz -> Tango hosts box -> put you Tango host name -> press "+".
+
+# IDE Setup
 
 
 
@@ -13,4 +55,4 @@ __If you use Linux__, follow next steps.
 - - - - - - - - - - - - - - - - - -
 More information:
 
-[Tango docs - Tango REST API](http://tango-controls.readthedocs.io/en/latest/development/advanced/rest-api.html)
+Tango Controls docs - [Tango REST API](http://tango-controls.readthedocs.io/en/latest/development/advanced/rest-api.html)
