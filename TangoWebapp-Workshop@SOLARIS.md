@@ -1,6 +1,9 @@
 ## Prerequisites
 
-1. Install OpenJDK-8
+1. Install OpenJDK-8. For Debian/Ubuntu:
+```
+$> sudo apt-get install openjdk-8-jdk
+```
 
 # I. mTangoREST.server installation guide
 
