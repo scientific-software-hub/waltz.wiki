@@ -4,7 +4,7 @@ __If you use Windows__, visit Tango docs page with [Waltz (ex. TangoWebapp) inst
 
 __If you use Linux__, follow next steps.
 
-1. Download _.jar_ file of _mTangoREST.server_. Save it in folder where you keep your _.exe_ files, e.g. /home/username/bin, near to the _.jar_ (possibly where Starter device can find it).
+1. Download [mTangoREST.server-rc4-2.7.jar](https://github.com/Ingvord/mtangorest.server/releases/download/mtangorest.server-rc4-2.7/mtangorest.server-rc4-2.7.jar). Save it in folder where you keep your Tango server executable files (possibly where Starter device can find it), e.g. /home/user/bin, next to the downloaded _.jar_.
 2. Create a bash script with the name __TangoRestServer__ (this name is important for the future integration with Astor and other Tango tools) and put there
 
 ```bash
@@ -30,6 +30,7 @@ echo "Using JAVA_OPTS=$JAVA_OPTS"
 5. To test, open new Terminal and execute `curl -u "tango-cs:tango" http://localhost:10001/tango/rest/rc4`
 
 # II. Waltz (ex. TangoWebapp) installation guide
+
 1. Download and extract [Apache Tomcat 8.5.31](https://tomcat.apache.org/download-80.cgi#8.5.31) (_.zip_ – for Windows, _.tar.gz_ – for Linux) in you folder with REST.
 
 2. Download _.war_ file of [Waltz](https://github.com/tango-controls/tango-webapp/releases) in /apache-tomcat-8.5.31/webapps/
