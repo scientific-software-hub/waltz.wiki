@@ -89,9 +89,9 @@ This will create **tango-webapp** folder in the current folder.
 
 2. Open intelliJ IDEA and start a new project using existing source (_File_ -> _New_ -> _Project from existing source..._) and choose cloned tango-webapp folder.
 
-3. Add an artifact tp your project: _File_ -> _Project Structure..._
+3. Add an artifact to your project: _File_ -> _Project Structure..._
 
-Add a new artifact "+" -> _Web Application: Exploded_ and add **tango-webapp** directory output to the artifact:
+Add a new artifact "+" -> _Web Application: Exploded_ and add **tango-webapp** as _Directory content_ to the artifact:
 
 ![](images/ide_3.png)
 
