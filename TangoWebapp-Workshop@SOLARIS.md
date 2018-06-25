@@ -47,6 +47,8 @@ $> ./TangoRestServer
 curl -u "tango-cs:tango" http://localhost:10001/tango/rest/rc4
 ```
 
+
+
 # II. Waltz (ex. TangoWebapp) installation guide
 
 1. Download and extract [Apache Tomcat 8.5.31](https://tomcat.apache.org/download-80.cgi#8.5.31) (_.zip_ – for Windows, _.tar.gz_ – for Linux) in you folder with REST.
@@ -64,9 +66,12 @@ $> ./startup.sh
 
 Get an error because have to connect to Tango Controls.
 
-5. Set a valid Tango Host. In Waltz go to _Setting_ tab (1) -> _Tango hosts_ box -> put your Tango host -> press "+" (2)
+5. Set a valid Tango Host. In Waltz go to _Setting_ tab (1) -> _Tango hosts_ box -> put __your__ Tango host -> press "+" (2)
 
 ![add tango host](images/client_15.png)
+
+
+
 
 # III. Developing custom application using Waltz (ex. TangoWebapp) platform
 
