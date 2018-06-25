@@ -1,6 +1,6 @@
 ## Prerequisites
 
-1. Install OpenJDK-8. For Debian/Ubuntu:
+1. Install OpenJDK-8 -- Java Development Kit. For Debian/Ubuntu:
 ```
 $> sudo apt-get install openjdk-8-jdk
 ...
@@ -16,8 +16,8 @@ __If you use Windows__, visit Tango docs page with [Waltz (ex. TangoWebapp) inst
 
 __If you use Linux__, follow next steps.
 
-1. Download [mTangoREST.server-rc4-2.7.jar](https://github.com/Ingvord/mtangorest.server/releases/download/mtangorest.server-rc4-2.7/mtangorest.server-rc4-2.7.jar). Save it in folder where you keep your Tango server executable files (possibly where Starter device can find it), e.g. /home/user/bin, next to the downloaded _.jar_.
-2. Create a bash script with the name __TangoRestServer__ (this name is important for the future integration with Astor and other Tango tools) and put there
+1. Download [mTangoREST.server-rc4-2.7.jar](https://github.com/Ingvord/mtangorest.server/releases/download/mtangorest.server-rc4-2.7/mtangorest.server-rc4-2.7.jar). Save it in folder where you keep your Tango server executable files (possibly where Starter device can find it), e.g. /home/user/bin.
+2. Next to the downloaded _.jar_ create a bash script with the name __TangoRestServer__ (this name is important for the future integration with Astor and other Tango tools) and put there
 
 ```bash
 #!/bin/bash
