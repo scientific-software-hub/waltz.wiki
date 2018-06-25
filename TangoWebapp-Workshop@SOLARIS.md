@@ -1,3 +1,7 @@
+## Prerequisites
+
+1. Install OpenJDK-8
+
 # I. mTangoREST.server installation guide
 
 __If you use Windows__, visit Tango docs page with [Waltz (ex. TangoWebapp) installation tutorial](http://tango-controls.readthedocs.io/en/latest/tutorials-and-howtos/tutorials/install-tango-webapp.html)
