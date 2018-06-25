@@ -1,4 +1,4 @@
-# mTangoREST.server installation tutorial
+# I. mTangoREST.server installation guide
 
 __If you use Windows__, visit Tango docs page with [Waltz (ex. TangoWebapp) installation tutorial](http://tango-controls.readthedocs.io/en/latest/tutorials-and-howtos/tutorials/install-tango-webapp.html)
 
@@ -29,7 +29,7 @@ echo "Using JAVA_OPTS=$JAVA_OPTS"
 4. Start Tango REST Server by  `./TangoRestServer`
 5. To test, open new Terminal and execute `curl -u "tango-cs:tango" http://localhost:10001/tango/rest/rc4`
 
-# Waltz (ex. TangoWebapp) installation guide  
+# II. Waltz (ex. TangoWebapp) installation guide
 1. Download and extract [Apache Tomcat 8.5.31](https://tomcat.apache.org/download-80.cgi#8.5.31) (_.zip_ – for Windows, _.tar.gz_ – for Linux) in you folder with REST.
 
 2. Download _.war_ file of [Waltz](https://github.com/tango-controls/tango-webapp/releases) in /apache-tomcat-8.5.31/webapps/
@@ -49,7 +49,7 @@ Get an error because have to connect to Tango Controls.
 
 ![add tango host](images/client_15.png)
 
-# IDE Setup
+# III. IDE Setup
 
 
 
