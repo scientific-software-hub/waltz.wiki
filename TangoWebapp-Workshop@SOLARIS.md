@@ -4,11 +4,13 @@ __If you use Windows__, visit Tango docs page with [Waltz (ex. TangoWebapp) inst
 
 __If you use Linux__, follow next steps.
 
-1. Start Jive (command "jive" in termonal) and define TangoRestServer device in the Tango DB.
+1. Download .jar file of [mTangoREST.server](https://github.com/ingvord/mtangorest.server/releases/tag/mtangorest.server-rc4-2.7).
 
 
 
 
+
+- - - - - - - - - - - - - - - - - -
 More information:
 
 [Tango docs - Tango REST API](http://tango-controls.readthedocs.io/en/latest/development/advanced/rest-api.html)
