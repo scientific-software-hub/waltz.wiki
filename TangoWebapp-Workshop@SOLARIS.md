@@ -68,7 +68,36 @@ Get an error because have to connect to Tango Controls.
 
 ![add tango host](images/client_15.png)
 
-# III. IDE Setup
+# III. Developing custom application using Waltz (ex. TangoWebapp) platform
+
+## 1. IDE Setup
+
+This section describes how to setup [IntelliJ IDEA Ultimate](https://www.jetbrains.com/idea/download/download-thanks.html?platform=linux) for developing using Waltz (ex. TangoWebapp) platform. Setup for other IDEs should be the same in general.
+
+1. Clone Waltz (ex. TangoWebapp):
+```
+$> git clone git@github.com:tango-controls/tango-webapp.git
+```
+
+OR using https (if you have no github account):
+
+```
+$> git clone https://github.com/tango-controls/tango-webapp.git
+```
+
+This will create **tango-webapp** folder in the current folder.
+
+2. Open intelliJ IDEA and start a new project using existing source (File -> New -> Project from existing source...) and choose cloned tango-webapp folder.
+
+3. Once new project has been created let's setup Apache Tomcat. Select Run -> Edit configurations...
+
+
+
+
+
+## 2. Implementing simple custom Dashboard
+
+
 
 
 
