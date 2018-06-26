@@ -401,11 +401,11 @@ Final code for this exercise can be found [here](https://github.com/tango-contro
 
 ![](images/ide_13.png)
 
-2. Play with different style themes. We will choose _material_ and adjust background color and download resulting theme:
+2. Play with different style themes. We will choose _material_ and adjust background color and download the resulting theme:
 
 ![](images/ide_14.png)
 
-3. Unpack _.css_ file to stylesheets and enable it in _index.html_ (apps/my_app folder):
+3. Unpack _.css_ file to stylesheets folder and enable it in _index.html_ (apps/my_app folder):
 
 ```html
 <!--<link rel="stylesheet" href="https://cdn.webix.com/5.2/skins/aircompact.css" type="text/css">-->
