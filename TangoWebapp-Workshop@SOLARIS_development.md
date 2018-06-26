@@ -105,13 +105,13 @@ This step is required due to limitation of Nashorn (see upcoming presentation)
 4. Finally lets add our dashboard to Waltz. Open **main_controller.js** in controllers/tango_webapp. And edit its _buildUI_ function:
 
 ```javascript
-        //add this to buildUI function
-        ui_builder.add_mainview_item(
-            {
-                header: "<span class='webix_icon fa-dashboard'></span> My Dashboard",
-                borderless: true,
-                body: newMyDashboard({id: 'my_dashboard'})
-            });
+    //add this to buildUI function
+    ui_builder.add_mainview_item(
+        {
+            header: "<span class='webix_icon fa-dashboard'></span> My Dashboard",
+            borderless: true,
+            body: newMyDashboard({id: 'my_dashboard'})
+        });
 ```
 
 5. Run Tomcat in IntelliJ IDEA (if not yet started and be sure REST is started) and check the result:
@@ -283,7 +283,7 @@ else if (MVC.env() === 'production') {
     include.apply(include, MyApp.ui._webix_files);
 ```
 
-4. Set up dependencies. Add _include('platform')_ and widgets to apps/my_app.js :
+4. Set up dependencies. Add _include('platform')_ and webix widgets to apps/my_app.js :
 
 ```javascript
 //file: apps/my_app.js
@@ -294,12 +294,13 @@ include('platform')
 include(function(){
     //...
     //webix widgets
-        include.resources(
-            "my_app/setup"
-        );
+    include.resources(
+        "my_app/setup"
+    );
 });
+```
 
-5. Add webix and plotly libraries. Alter _index.html_ in apps/my_app as follows:
+5. Add webix and plotly libraries (required for ui and plots). Alter _index.html_ in apps/my_app as follows:
 
 ```html
 <!DOCTYPE html>
@@ -320,7 +321,7 @@ include(function(){
 </html>
 ```
 
-5. Replace _main_controller.js#load_ function with _buildUI_ in controllers/my_app:
+5. Replace _main_controller.js#load_ function with _buildUI_ in controllers/my_app/main_controller.js:
 
 ```javascript
 buildUI: function(platform){
@@ -395,5 +396,44 @@ $> ./jmvcc apps/my_app/compress.js
 Compressed to 'apps/my_app/production.js'.
 Executing compiler with arguments: [--js, resources/my_app/../tango_webapp/critical_error_no_rest.js, --js, resources/my_app/../tango_webapp/plot.js, --js, resources/my_app/my_dashboard.js, --js_output_file, apps/my_app/webix.js, --strict_mode_input=false]
 Compressed to 'apps/my_app/webix.js'.
+$>
+```
+
+4. Packaging. Create _assemble_ script in the project root folder:
+
+```
+var buildDir = "build/work";
+$EXEC("ant -f jmvc/ant/build.xml build -Dapp=my_app -DbuildDir=${buildDir}")
+echo($OUT)
+echo($ERR)
+if($EXIT !== 0) exit($EXIT)
+
+$EXEC("ant -f jmvc/ant/build.xml compress-and-move -Dapp=my_app -DbuildDir=${buildDir}")
+echo($OUT)
+echo($ERR)
+if($EXIT !== 0) exit($EXIT)
+
+$EXEC("ant -f jmvc/ant/build.xml copy-webapp -DbuildDir=${buildDir}")
+echo($OUT)
+echo($ERR)
+if($EXIT !== 0) exit($EXIT)
+
+$EXEC("ant -f jmvc/ant/build.xml war -DbuildDir=${buildDir}")
+echo($OUT)
+echo($ERR)
+if($EXIT !== 0) exit($EXIT)
+```
+
+And run it: `$> ./jmvcc assemble`
+
+The following output indicates successful execution:
+
+```
+...
+war:
+      [zip] Building zip: /storage/Projects/hzg.wpn/mTangoSDK/tango-webapp/build/distributions/TangoWebapp.war
+
+BUILD SUCCESSFUL
+Total time: 0 seconds
 $>
 ```
