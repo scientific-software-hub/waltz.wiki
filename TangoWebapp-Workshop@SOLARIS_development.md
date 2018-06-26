@@ -394,3 +394,25 @@ TangoWebapp.war file can now be deployed to tomcat. But it is a good idea to aut
 Final code for this exercise can be found [here](https://github.com/tango-controls/tango-webapp/pull/141)
 
 [Live demo](http://ec2-35-156-104-8.eu-central-1.compute.amazonaws.com:8080/workshop-solaris-2/apps/my_app/index.html)
+
+## 3. Applying custom styles
+
+1. Go to webix skin builder:
+
+![](images/ide_13.png)
+
+2. Play with different style themes. We will choose _material_ and adjust background color and download resulting theme:
+
+![](images/ide_14.png)
+
+3. Unpack _.css_ file to stylesheets and enable it in _index.html_ (apps/my_app folder):
+
+```html
+<!--<link rel="stylesheet" href="https://cdn.webix.com/5.2/skins/aircompact.css" type="text/css">-->
+<link rel="stylesheet" href="../../stylesheets/webix.css" type="text/css">
+```
+
+4. Check the result:
+
+![](images/ide_15.png)
+
