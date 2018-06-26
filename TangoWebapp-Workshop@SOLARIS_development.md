@@ -175,7 +175,9 @@ Be sure your `sys/tg_test/1` device is exported. If not, execute `/usr/lib/tango
 
 ### Further improvements
 
-1. Use _Runnable_ mixin to perform the routine. Inject _TangoWebappPlatform.mixin.Runnable_ into _my_dashboard_ view:
+1. Use _Runnable_ mixin to perform the routine. Mixin - a block of code that lets us group declarations we may reuse.  
+
+Inject _TangoWebappPlatform.mixin.Runnable_ into _my_dashboard_ view:
 
 ```javascript
     //file: resources/tango_webapp/my_dashboard.js#my_dashboard
