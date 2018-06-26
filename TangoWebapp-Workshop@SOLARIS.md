@@ -460,9 +460,66 @@ buildUI: function(platform){
 
 ![](images/ide_12.png)
 
+The final code for this exercise can be found [here](https://github.com/tango-controls/tango-webapp/pull/141)
+
 ### Packaging application
 
+1. Compress my_app. First we need to work around Nashorn. Create _compress.html_ file in apps/my_app:
 
+```html
+<html>
+<head>
+
+</head>
+<body>
+
+<script language="javascript" type="text/javascript" src="../../jmvc/include.js?my_app,compress"></script>
+</body>
+</html>
+```
+
+2. Alter _compress.js_ in apps/my_app:
+
+```javascript
+//js apps/my_app/compress.js
+
+MVCOptions = {
+    onload: false,
+    show_files: true,
+    compress_callback: function (total) {
+        var collected = MVCOptions.collect(total);
+        MVCOptions.save('apps/my_app/collected.js', collected);
+        print("Compiler output start >>>>>>");
+        MVCOptions.compress('apps/my_app/collected.js', 'apps/my_app/production.js');
+        print("<<<<<< Compiler output end.");
+        MVCOptions.remove('apps/my_app/collected.js');
+        print("Compressed to 'apps/my_app/production.js'.");
+
+        MVCOptions.compress.apply(null,
+            MyApp.ui._webix_files.map(function (webix_file) {
+                return 'resources/my_app/' + webix_file + '.js';
+            }).concat(['apps/my_app/webix.js']));
+
+        print("Compressed to 'apps/my_app/webix.js'.");
+        quit();
+    },
+    env: "compress"
+}
+load('jmvc/rhino/compression/setup.js');
+window.location = 'apps/my_app/compress.html'; //<!-- IMPORTANT
+```
+
+3. Now we can compress my_app
+
+```bash
+$> ./jmvcc apps/my_app/compress.js
+...
+<<<<<< Compiler output end.
+Compressed to 'apps/my_app/production.js'.
+Executing compiler with arguments: [--js, resources/my_app/../tango_webapp/critical_error_no_rest.js, --js, resources/my_app/../tango_webapp/plot.js, --js, resources/my_app/my_dashboard.js, --js_output_file, apps/my_app/webix.js, --strict_mode_input=false]
+Compressed to 'apps/my_app/webix.js'.
+$>
+```
 
 - - - - - - - - - - - - - - - - - -
 ## More information:
