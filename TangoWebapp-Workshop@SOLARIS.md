@@ -235,6 +235,10 @@ This step is required due to limitation of Nashorn (see upcoming presentation)
             });
 ```
 
+5. Run tomcat (if not yet started) and check the result:
+
+![](images/ide_7.png)
+
 
 
 
