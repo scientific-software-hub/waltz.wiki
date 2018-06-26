@@ -355,6 +355,10 @@ And of course it is a good practice to extract common functionality and re-use i
 
 ![](images/ide_10.png)
 
+5. Adding functional test
+
+//TODO
+
 The final version of the code for this exercise is available [here](https://github.com/tango-controls/tango-webapp/pull/140)
 
 [Live demo](http://ec2-35-156-104-8.eu-central-1.compute.amazonaws.com:8080/workshop-solaris-1)
@@ -364,8 +368,101 @@ The final version of the code for this exercise is available [here](https://gith
 1. Create new jmvc app:
 
 ```
-$> ./jmvcc
+$> ./jmvcc jmvc/generate/app my_app
+               apps/my_app
+Generating ... apps/my_app/compress.js
+               apps/my_app/index.html
+               apps/my_app/run_unit.js
+               apps/my_app/test.js
+               apps/my_app.js
+               controllers/my_app/main_controller.js
+
+Make sure to add new files to your application and test file!
+$>
 ```
+
+2. Move _my_dashboard.js_ from resources/tango_webapp to resources/my_app folder and copy-n-paste _setup.js_:
+
+![](images/ide_11.png)
+
+**NOTE**: _my_app_ folder may not exist
+
+3. Alter the content of _setup.js_:
+
+```javascript
+MyApp.ui = {
+    _webix_files: [
+        "../tango_webapp/critical_error_no_rest",
+        "../tango_webapp/plot",
+        "my_dashboard"
+    ]
+};
+
+if (MVC.Browser.Rhino)
+    print("Skipping webix for Rhino");
+else if (MVC.env() === 'production') {
+    include.add(include.add_defaults('../../apps/my_app/webix')); //this file is created during compression
+} else
+    include.apply(include, MyApp.ui._webix_files);
+```
+
+4. Set up dependencies. Add _include('platform')_ and widgets to apps/my_app.js :
+
+```javascript
+//file: apps/my_app.js
+
+include('platform')
+
+//...
+include(function(){
+    //...
+    //webix widgets
+        include.resources(
+            "my_app/setup"
+        );
+});
+
+5. Add webix and plotly libraries. Alter _index.html_ in apps/my_app as follows:
+
+```html
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="UTF-8">
+    <title>My App</title>
+    <link rel="shortcut icon" href="../../images/platform/favicon.png">
+    <link rel="stylesheet" href="https://cdn.webix.com/5.2/skins/aircompact.css" type="text/css">
+</head>
+<body oncontextmenu="return false;">
+<img id="ajax-loader" style="position: absolute; top: 50%; left: 50%;" src="../../images/platform/ajax-loader.gif">
+
+<script type="text/javascript" src="https://cdn.webix.com/5.2/webix_debug.js"></script>
+<script type="text/javascript" src="https://cdn.plot.ly/plotly-latest.js"></script>
+<script type="text/javascript" src="../../jmvc/include.js?my_app,development"></script>
+</body>
+</html>
+```
+
+5. Replace _main_controller.js#load_ function with _buildUI_ in controllers/my_app:
+
+```javascript
+buildUI: function(platform){
+    var ui_builder = platform.ui_builder;
+
+    ui_builder.add_mainview_item({
+        header: "<span class='webix_icon fa-dashboard'></span> My Dashboard",
+        borderless: true,
+        body: newMyDashboard({id: 'my_dashboard'})
+    });
+}
+```
+6. Check the result. Switch to Firefox and navigate to `http://localhost:8080/WaltzDev/apps/my_app/index.html`
+
+![](images/ide_12.png)
+
+### Packaging application
+
+
 
 - - - - - - - - - - - - - - - - - -
 ## More information:
