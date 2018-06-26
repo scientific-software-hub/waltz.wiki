@@ -355,6 +355,8 @@ And of course it is a good practice to extract common functionality and re-use i
 
 ![](images/ide_10.png)
 
+### Implement custom application
+
 - - - - - - - - - - - - - - - - - -
 ## More information:
 
