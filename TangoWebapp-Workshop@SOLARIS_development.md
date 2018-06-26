@@ -140,7 +140,7 @@ Here we use existing _ImageView_ from Waltz platform. In the next step we will a
 
 Change `localhost` to what you have in Waltz if your Tango Host name differs.
 
-Be sure your `sys/tg_test/1` device is exported. 
+Be sure your `sys/tg_test/1` device is exported. If not, execute `/usr/lib/tango/TangoTest test` in Terminal where your Tango Controls locates.
 
 
 ```javascript
