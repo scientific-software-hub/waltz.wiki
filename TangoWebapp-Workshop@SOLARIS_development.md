@@ -186,7 +186,7 @@ Inject _TangoWebappPlatform.mixin.Runnable_ into _my_dashboard_ view:
     , TangoWebappPlatform.mixin.Runnable, webix.ui.layout);//<-- add TangoWebappPlatform.mixin.Runnable
 ```
 
-2. Replace _setInterval_ in $ready function with _run_ method:
+2. Replace $init:function(config) with the following code. Note, here we delete _setInterval_ in $ready function and add _run_ method:
 
 ```javascript
     //NEW CODE HERE!!!
