@@ -166,7 +166,7 @@ In this section we will first develop a new widget (Dashboard) and integrate it 
                         {
                             cols:[
                                 {},
-                                //it is a good idea to move parts of the ui to a dedicated functions
+                                //call of the functuon. It is a good idea to move parts of the UI to a dedicated functions
                                 newPlotWidget(),
                                 {}
                             ]
