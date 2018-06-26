@@ -186,7 +186,7 @@ Inject _TangoWebappPlatform.mixin.Runnable_ into _my_dashboard_ view:
     , TangoWebappPlatform.mixin.Runnable, webix.ui.layout);//<-- add TangoWebappPlatform.mixin.Runnable
 ```
 
-2. Replace `$init:function(config){...}` with the following code. Note, here we delete _setInterval_ in $ready function and add _run_ method:
+2. Insert _run_ method before `$init:function(config){...}`.
 
 ```javascript
     //NEW CODE HERE!!!
@@ -208,9 +208,14 @@ Inject _TangoWebappPlatform.mixin.Runnable_ into _my_dashboard_ view:
      * @constructor
      */
     $init:function(config){
-        //extend client config with this widget's ui
-        webix.extend(config, this._ui());
-        //add some after construction logic
+```
+
+
+And we change the body of the ` this.$ready.push` function. 
+
+Replace the `this.$ready.push` with following:
+
+```javascript
         this.$ready.push(function(){
             //NOW STORE attr AS PROPERTY
             this.attr = PlatformContext.rest.fetchHost('localhost:10000')
@@ -222,8 +227,10 @@ Inject _TangoWebappPlatform.mixin.Runnable_ into _my_dashboard_ view:
             //start the routine
             this.start();
         }.bind(this));//very important to bind function to a proper this object
-    }
 ```
+
+Note, here we delete _setInterval_ in $ready function and add _run_ method:
+
 
 Using _TangoWebappPlatform.mixin.Runnable_ will handle a number of situations for you. Like suspending the routine when the widget is not visible. To check this lets use Firefox dev tools:
 
