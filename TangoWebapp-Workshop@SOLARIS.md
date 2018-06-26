@@ -135,6 +135,91 @@ In this section we will first develop a new widget (Dashboard) and integrate it 
 2. Copy'n'Paste the following code into the newly created file:
 
 ```javascript
+/**
+ * @module MyDashboard
+ */
+(function(){
+    //this function is private to this module
+    var newPlotWidget=function(){
+        return {
+            gravity: 3,
+            template: "template"
+        }
+    };
+
+    /**
+     * @type {webix.protoUI}
+     */
+    var my_dashboard = webix.protoUI(
+        {
+            name: 'my_dashboard',
+            /**
+             * @return {webix.ui}
+             * @private
+             */
+            _ui:function(){
+                return {
+                    rows:[
+                        {},
+                        {
+                            cols:[
+                                {},
+                                //it is a good idea to move parts of the ui to a dedicated functions
+                                newPlotWidget(),
+                                {}
+                            ]
+                        },
+                        {}
+                    ]
+                }
+            },
+            /**
+             *
+             * @param config
+             * @constructor
+             */
+            $init:function(config){
+                //extend client config with this widget's ui
+                webix.extend(config, this._ui());
+                //add some after construction logic
+                this.$ready.push(function(){
+                    webix.message("My dashboard has been initialized!")
+                }.bind(this));//very important to bind function to a proper this object
+            }
+        }
+    , webix.ui.layout);
+
+    newMyDashboard = function(config){
+        return webix.extend({
+            view: 'my_dashboard'
+        }, config);
+    }
+})();
+```
+
+Next we need to register our new dashboard among other platform widgets. For this open **setup.js** in resources/tango_webapp and alter its content:
+
+```javascript
+TangoWebapp.ui = {
+    _webix_files: [
+        "critical_error_no_rest",
+        "settings",
+        "devices_tree","device_tree",
+        "plot", "device_control_panel",
+        "tango_host_view",
+        "device_view", "device_properties_view", "device_polling_view", "device_events_view",
+        "device_attributes_config_view", "device_logging_view",
+        "attrs_monitor_view","device_monitor_view","scripting_console",
+        "my_dashboard" //<-- add this
+    ]
+};
+
+if (MVC.Browser.Rhino)
+    print("Skipping webix for Rhino");
+else if (MVC.env() === 'production') {
+    include.add(include.add_defaults('../../apps/tango_webapp/webix')); //this file is created during compression
+} else
+    include.apply(include, TangoWebapp.ui._webix_files);
 ```
 
 
