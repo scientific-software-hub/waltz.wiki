@@ -175,7 +175,9 @@ Be sure your `sys/tg_test/1` device is exported. If not, execute `/usr/lib/tango
 
 ### Further improvements
 
-1. Use _Runnable_ mixin to perform the routine. Inject _TangoWebappPlatform.mixin.Runnable_ into _my_dashboard_ view:
+1. Use _Runnable_ mixin to perform the routine. Mixin - a block of code that lets us group declarations we may reuse.  
+
+Inject _TangoWebappPlatform.mixin.Runnable_ into _my_dashboard_ view:
 
 ```javascript
     //file: resources/tango_webapp/my_dashboard.js#my_dashboard
@@ -184,7 +186,7 @@ Be sure your `sys/tg_test/1` device is exported. If not, execute `/usr/lib/tango
     , TangoWebappPlatform.mixin.Runnable, webix.ui.layout);//<-- add TangoWebappPlatform.mixin.Runnable
 ```
 
-2. Replace _setInterval_ in $ready function with _run_ method:
+2. Insert _run_ method before `$init:function(config){...}`.
 
 ```javascript
     //NEW CODE HERE!!!
@@ -206,9 +208,14 @@ Be sure your `sys/tg_test/1` device is exported. If not, execute `/usr/lib/tango
      * @constructor
      */
     $init:function(config){
-        //extend client config with this widget's ui
-        webix.extend(config, this._ui());
-        //add some after construction logic
+```
+
+
+And we change the body of the ` this.$ready.push` function. 
+
+Replace the `this.$ready.push` with following:
+
+```javascript
         this.$ready.push(function(){
             //NOW STORE attr AS PROPERTY
             this.attr = PlatformContext.rest.fetchHost('localhost:10000')
@@ -220,8 +227,10 @@ Be sure your `sys/tg_test/1` device is exported. If not, execute `/usr/lib/tango
             //start the routine
             this.start();
         }.bind(this));//very important to bind function to a proper this object
-    }
 ```
+
+Note, here we delete _setInterval_ in $ready function and add _run_ method:
+
 
 Using _TangoWebappPlatform.mixin.Runnable_ will handle a number of situations for you. Like suspending the routine when the widget is not visible. To check this lets use Firefox dev tools:
 
