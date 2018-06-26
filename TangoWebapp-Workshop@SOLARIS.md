@@ -259,7 +259,7 @@ This step is required due to limitation of Nashorn (see upcoming presentation)
 
 Here we use existing _ImageView_ from Waltz platform. In the next step we will add data to it.
 
-2. Update our _PlotWidget_ every second. Add this code to _$ready(function(){...})_:
+2. Let's update our _PlotWidget_ every second. Add this code to _$ready.push(function(){...})_ in my_dashboard.js:
 
 ```javascript
     //file: resources/tango_webapp/my_dashboard.js#$init
