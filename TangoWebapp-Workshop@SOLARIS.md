@@ -130,6 +130,8 @@ Now IntelliJ IDEA is ready for development
 
 In this section we will first develop a new widget (Dashboard) and integrate it into Waltz. Next we will create a small custom application with this dashboard.
 
+### Adding new widget
+
 1. Create new _.js_ file in resources/tango_webapp and name it **my_dashboard.js**
 
 2. Copy'n'Paste the following code into the newly created file:
@@ -239,8 +241,57 @@ This step is required due to limitation of Nashorn (see upcoming presentation)
 
 ![](images/ide_7.png)
 
+### adding plot to the new widget
 
+1. Replace _newPlotWidget_ function from the previous part with the following:
 
+```javascript
+    //file: resources/tango_webapp/my_dashboard.js
+
+    //this function is private to this module
+    var newPlotWidget=function(){
+        return TangoWebapp.ui.newImageView({
+            id:'mydashboard.plot',
+            gravity: 3
+        });
+    };
+```
+
+Here we use existing _ImageView_ from Waltz platform. In the next step we will add data to it.
+
+2. Update our _PlotWidget_ every second. Add this code to _$ready_ ():
+
+```javascript
+    //file: resources/tango_webapp/my_dashboard.js#$init
+
+    //store our plot widget reference for later use
+    var plot = $$('mydashboard.plot');
+    //store attr promise for later use
+    var attr = PlatformContext.rest.fetchHost('localhost:10000')
+        .then(function(host){
+            return host.fetchDevice('sys/tg_test/1');
+        }).then(function (device) {
+            return device.fetchAttr('double_image_ro')
+        });
+    //builtin JS function. It will execute attr.read every 1000 ms
+    setInterval(function(){
+        attr.then(function(attr){
+                return attr.read();
+            })
+            .then(function(value){
+                plot.update(value);
+            })
+            .fail(function(err){
+                TangoWebappHelpers.error("Could not read attribute", err);
+            });
+    }.bind(this),1000);
+```
+
+3. Check the result. Switch to Firefox and refresh the page (`F5`):
+
+![](images/ide_8.png)
+
+### Further improvements
 
 - - - - - - - - - - - - - - - - - -
 ## More information:
