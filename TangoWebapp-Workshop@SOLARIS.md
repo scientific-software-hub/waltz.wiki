@@ -197,7 +197,7 @@ In this section we will first develop a new widget (Dashboard) and integrate it 
 })();
 ```
 
-Next we need to register our new dashboard among other platform widgets. For this open **setup.js** in resources/tango_webapp and alter its content:
+3. Next we need to register our new dashboard among other platform widgets. For this open **setup.js** in resources/tango_webapp and alter its content:
 
 ```javascript
 TangoWebapp.ui = {
@@ -221,7 +221,19 @@ else if (MVC.env() === 'production') {
 } else
     include.apply(include, TangoWebapp.ui._webix_files);
 ```
+This step is required due to limitation of Nashorn (see upcoming presentation)
 
+4. Finally lets add our dashboard to Waltz. Open **main_controller.js** in controllers/tango_webapp. And edit its _buildUI_ function:
+
+```javascript
+        //add this to buildUI function
+        ui_builder.add_mainview_item(
+            {
+                header: "<span class='webix_icon fa-dashboard'></span> My Dashboard",
+                borderless: true,
+                body: newMyDashboard({id: 'my_dashboard'})
+            });
+```
 
 
 
