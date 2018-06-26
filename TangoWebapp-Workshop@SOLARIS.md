@@ -355,7 +355,17 @@ And of course it is a good practice to extract common functionality and re-use i
 
 ![](images/ide_10.png)
 
+The final version of the code for this exercise is available [here](https://github.com/tango-controls/tango-webapp/pull/140)
+
+[Live demo](http://ec2-35-156-104-8.eu-central-1.compute.amazonaws.com:8080/workshop-solaris-1)
+
 ### Implement custom application
+
+1. Create new jmvc app:
+
+```
+$> ./jmvcc
+```
 
 - - - - - - - - - - - - - - - - - -
 ## More information:
