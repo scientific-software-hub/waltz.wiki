@@ -166,7 +166,7 @@ In this section we will first develop a new widget (Dashboard) and integrate it 
                         {
                             cols:[
                                 {},
-                                //it is a good idea to move parts of the ui to a dedicated functions
+                                //call of the functuon. It is a good idea to move parts of the UI to a dedicated functions
                                 newPlotWidget(),
                                 {}
                             ]
@@ -237,7 +237,7 @@ This step is required due to limitation of Nashorn (see upcoming presentation)
             });
 ```
 
-5. Run tomcat (if not yet started) and check the result:
+5. Run Tomcat in IntelliJ IDEA (if not yet started and be sure REST is started) and check the result:
 
 ![](images/ide_7.png)
 
@@ -259,7 +259,7 @@ This step is required due to limitation of Nashorn (see upcoming presentation)
 
 Here we use existing _ImageView_ from Waltz platform. In the next step we will add data to it.
 
-2. Update our _PlotWidget_ every second. Add this code to _$ready(function(){...})_:
+2. Let's update our _PlotWidget_ every second. Add this code to _$ready.push(function(){...})_ in my_dashboard.js. Change `localhost` to what you have in Waltz if your Tango Host name differs to what you have in Waltz:
 
 ```javascript
     //file: resources/tango_webapp/my_dashboard.js#$init
