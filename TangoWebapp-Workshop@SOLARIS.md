@@ -259,7 +259,7 @@ This step is required due to limitation of Nashorn (see upcoming presentation)
 
 Here we use existing _ImageView_ from Waltz platform. In the next step we will add data to it.
 
-2. Update our _PlotWidget_ every second. Add this code to _$ready_ ():
+2. Update our _PlotWidget_ every second. Add this code to _$ready(function(){...})_:
 
 ```javascript
     //file: resources/tango_webapp/my_dashboard.js#$init
@@ -292,6 +292,68 @@ Here we use existing _ImageView_ from Waltz platform. In the next step we will a
 ![](images/ide_8.png)
 
 ### Further improvements
+
+1. Use _Runnable_ mixin to perform the routine. Inject _TangoWebappPlatform.mixin.Runnable_ into _my_dashboard_ view:
+
+```javascript
+    //file: resources/tango_webapp/my_dashboard.js#my_dashboard
+
+    //code line # ~76
+    , TangoWebappPlatform.mixin.Runnable, webix.ui.layout);//<-- add TangoWebappPlatform.mixin.Runnable
+```
+
+2. Replace _setInterval_ in $ready function with _run_ method:
+
+```javascript
+    //NEW CODE HERE!!!
+    run:function(){
+        //note this.
+        this.attr.then(function(attr){
+            return attr.read();
+        })
+            .then(function(value){
+                $$('mydashboard.plot').update(value)
+            })
+            .fail(function(err){
+                TangoWebappHelpers.error("Could not read attribute", err);
+            })
+    },
+    /**
+     *
+     * @param config
+     * @constructor
+     */
+    $init:function(config){
+        //extend client config with this widget's ui
+        webix.extend(config, this._ui());
+        //add some after construction logic
+        this.$ready.push(function(){
+            //NOW STORE attr AS PROPERTY
+            this.attr = PlatformContext.rest.fetchHost('localhost:10000')
+                .then(function(host){
+                    return host.fetchDevice('sys/tg_test/1');
+                }).then(function (device) {
+                    return device.fetchAttr('double_image_ro')
+                });
+            //start the routine
+            this.start();
+        }.bind(this));//very important to bind function to a proper this object
+    }
+```
+
+Using _TangoWebappPlatform.mixin.Runnable_ will handle a number of situations for you. Like suspending the routine when the widget is not visible. To check this lets use Firefox dev tools:
+
+3. Switch to Firefox and refrech the page (`F5`). Now open dev tools (`F12`) and switch to the _Network tab_:
+
+![](images/ide_9.png)
+
+You will notice a bunch of requests every second. If you switch to _Settings_ tab requests will cease to appear. This is because _TangoWebappPlatform.mixin.Runnable_ implements this functionality.
+
+And of course it is a good practice to extract common functionality and re-use it. You can define your own mixins!!!
+
+4. Using dev tools debugger. Very important feature and skill is to debug the code. Lets have a look what we get from the server in when reading our attribute. Switch to _Debugger_ tab look for _my_dashboard.js_, put a break point and switch back to _My Dashboard_ tab in Waltz:
+
+![](images/ide_10.png)
 
 - - - - - - - - - - - - - - - - - -
 ## More information:
