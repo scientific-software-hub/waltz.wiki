@@ -1,4 +1,4 @@
-Continuation for []()
+Continuation for [Waltz workshop@SOLARIS](https://github.com/tango-controls/tango-webapp/wiki/TangoWebapp-Workshop@SOLARIS)
 
 # IV. Developing custom application using Waltz (ex. TangoWebapp) platform
 
