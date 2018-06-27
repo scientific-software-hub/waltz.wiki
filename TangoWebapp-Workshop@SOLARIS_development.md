@@ -396,7 +396,9 @@ buildUI: function(platform){
     });
 }
 ```
-5. Check the result. Switch to Firefox and navigate to `http://localhost:8080/WaltzDev/apps/**my_app**/index.html`
+5. Check the result. Switch to Firefox and navigate to `http://localhost:8080/WaltzDev/apps/my_app/index.html`
+
+**NOTE** `my_app` in the link
 
 ![](images/ide_12.png)
 
@@ -468,11 +470,13 @@ Final code for this exercise can be found [here](https://github.com/tango-contro
 
 ![](images/ide_14.png)
 
-3. Unpack _.css_ file to stylesheets folder and enable it in _index.html_ (apps/my_app folder):
+3. Unpack _.css_ file to stylesheets folder and enable it in _index.html_ (apps/my_app folder) adding:
 
 ```html
 <!--<link rel="stylesheet" href="https://cdn.webix.com/5.2/skins/aircompact.css" type="text/css">-->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <link rel="stylesheet" href="../../stylesheets/webix.css" type="text/css">
+<script type="text/javascript" src="../../stylesheets/skin.js"></script>
 ```
 
 4. Check the result:
