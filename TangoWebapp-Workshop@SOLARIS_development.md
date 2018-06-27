@@ -312,8 +312,6 @@ include.functional_tests(
 
 ![](images/ide_17.png)
 
-//TODO
-
 The final version of the code for this exercise is available [here](https://github.com/tango-controls/tango-webapp/pull/140)
 
 [Live demo](http://ec2-35-156-104-8.eu-central-1.compute.amazonaws.com:8080/workshop-solaris-1)
@@ -336,32 +334,7 @@ Make sure to add new files to your application and test file!
 $>
 ```
 
-2. Move _my_dashboard.js_ from resources/tango_webapp to resources/my_app folder and copy-n-paste _setup.js_:
-
-![](images/ide_11.png)
-
-**NOTE**: _my_app_ folder may not exist
-
-3. Alter the content of _setup.js_:
-
-```javascript
-MyApp.ui = {
-    _webix_files: [
-        "../tango_webapp/critical_error_no_rest",
-        "../tango_webapp/plot",
-        "my_dashboard"
-    ]
-};
-
-if (MVC.Browser.Rhino)
-    print("Skipping webix for Rhino");
-else if (MVC.env() === 'production') {
-    include.add(include.add_defaults('../../apps/my_app/webix')); //this file is created during compression
-} else
-    include.apply(include, MyApp.ui._webix_files);
-```
-
-4. Set up dependencies. Add _include('platform')_ and webix widgets to apps/my_app.js :
+2. Set up dependencies. Add _include('platform')_ and webix widgets to apps/my_app.js :
 
 ```javascript
 //file: apps/my_app.js
@@ -373,33 +346,22 @@ include(function(){
     //...
     //webix widgets
     include.resources(
-        "my_app/setup"
+        "webix_widgets/setup"
     );
 });
 ```
 
-5. Add webix and plotly libraries (required for ui and plots). Alter _index.html_ in apps/my_app as follows:
+3. Enable plotly library as it is required for plots. Uncomment plotly in _index.html_:
 
 ```html
-<!DOCTYPE html>
-<html>
-<head lang="en">
-    <meta charset="UTF-8">
-    <title>My App</title>
-    <link rel="shortcut icon" href="../../images/platform/favicon.png">
-    <link rel="stylesheet" href="https://cdn.webix.com/5.2/skins/aircompact.css" type="text/css">
-</head>
-<body oncontextmenu="return false;">
-<img id="ajax-loader" style="position: absolute; top: 50%; left: 50%;" src="../../images/platform/ajax-loader.gif">
+<!--file: apps/my_app/index.html -->
 
-<script type="text/javascript" src="https://cdn.webix.com/5.2/webix_debug.js"></script>
+<!--<script type="text/javascript" src="https://cdn.plot.ly/plotly-latest.js"></script>-->
+<!-- uncomment plotly -->
 <script type="text/javascript" src="https://cdn.plot.ly/plotly-latest.js"></script>
-<script type="text/javascript" src="../../jmvc/include.js?my_app,development"></script>
-</body>
-</html>
 ```
 
-5. Replace _main_controller.js#load_ function with _buildUI_ in controllers/my_app/main_controller.js:
+4. Replace _main_controller.js#load_ function with _buildUI_ in controllers/my_app/main_controller.js:
 
 ```javascript
 buildUI: function(platform){
@@ -412,60 +374,13 @@ buildUI: function(platform){
     });
 }
 ```
-6. Check the result. Switch to Firefox and navigate to `http://localhost:8080/WaltzDev/apps/my_app/index.html`
+5. Check the result. Switch to Firefox and navigate to `http://localhost:8080/WaltzDev/apps/my_app/index.html`
 
 ![](images/ide_12.png)
 
-The final code for this exercise can be found [here](https://github.com/tango-controls/tango-webapp/pull/141)
-
 ### Packaging application
 
-1. Compress my_app. First we need to work around Nashorn. Create _compress.html_ file in apps/my_app:
-
-```html
-<html>
-<head>
-
-</head>
-<body>
-
-<script language="javascript" type="text/javascript" src="../../jmvc/include.js?my_app,compress"></script>
-</body>
-</html>
-```
-
-2. Alter _compress.js_ in apps/my_app:
-
-```javascript
-//js apps/my_app/compress.js
-
-MVCOptions = {
-    onload: false,
-    show_files: true,
-    compress_callback: function (total) {
-        var collected = MVCOptions.collect(total);
-        MVCOptions.save('apps/my_app/collected.js', collected);
-        print("Compiler output start >>>>>>");
-        MVCOptions.compress('apps/my_app/collected.js', 'apps/my_app/production.js');
-        print("<<<<<< Compiler output end.");
-        MVCOptions.remove('apps/my_app/collected.js');
-        print("Compressed to 'apps/my_app/production.js'.");
-
-        MVCOptions.compress.apply(null,
-            MyApp.ui._webix_files.map(function (webix_file) {
-                return 'resources/my_app/' + webix_file + '.js';
-            }).concat(['apps/my_app/webix.js']));
-
-        print("Compressed to 'apps/my_app/webix.js'.");
-        quit();
-    },
-    env: "compress"
-}
-load('jmvc/rhino/compression/setup.js');
-window.location = 'apps/my_app/compress.html'; //<!-- IMPORTANT
-```
-
-3. Now we can compress my_app
+1. Compress my_app:
 
 ```bash
 $> ./jmvcc apps/my_app/compress.js
@@ -481,6 +396,11 @@ $>
 
 ```
 var buildDir = "build/work";
+$EXEC("ant -f jmvc/ant/build.xml build -Dapp=platform -DbuildDir=${buildDir}")
+echo($OUT)
+echo($ERR)
+if($EXIT !== 0) exit($EXIT)
+
 $EXEC("ant -f jmvc/ant/build.xml build -Dapp=my_app -DbuildDir=${buildDir}")
 echo($OUT)
 echo($ERR)
@@ -515,3 +435,35 @@ BUILD SUCCESSFUL
 Total time: 0 seconds
 $>
 ```
+
+TangoWebapp.war file can now be deployed to tomcat. But it is a good idea to automatize this process. See next section.
+
+### Continuous integration
+
+1. Move _assemble_ script to jmvc/ folder. Now Travis will automatically build my_app every time new code is pushed to GitHub.
+
+Final code for this exercise can be found [here](https://github.com/tango-controls/tango-webapp/pull/141)
+
+[Live demo](http://ec2-35-156-104-8.eu-central-1.compute.amazonaws.com:8080/workshop-solaris-2/apps/my_app/index.html)
+
+## 3. Applying custom styles
+
+1. Go to webix skin builder:
+
+![](images/ide_13.png)
+
+2. Play with different style themes. We will choose _material_ and adjust background color and download the resulting theme:
+
+![](images/ide_14.png)
+
+3. Unpack _.css_ file to stylesheets folder and enable it in _index.html_ (apps/my_app folder):
+
+```html
+<!--<link rel="stylesheet" href="https://cdn.webix.com/5.2/skins/aircompact.css" type="text/css">-->
+<link rel="stylesheet" href="../../stylesheets/webix.css" type="text/css">
+```
+
+4. Check the result:
+
+![](images/ide_15.png)
+
