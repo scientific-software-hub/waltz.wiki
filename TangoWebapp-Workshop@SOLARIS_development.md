@@ -77,7 +77,7 @@ In this section we will first develop a new widget (Dashboard) and integrate it 
 })();
 ```
 
-3. Next we need to register our new dashboard among other platform widgets. For this open **setup.js** in resources/tango_webapp and `'my_dashboard'` to the array of webix files:
+3. Next we need to register our new dashboard among other platform widgets. For this open **setup.js** in resources/tango_webapp and add `'my_dashboard'` to the array of webix files:
 
 ```javascript
 //file: resources/webix_widgets/setup.js
