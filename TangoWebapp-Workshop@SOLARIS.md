@@ -51,7 +51,7 @@ curl -u "tango-cs:tango" http://localhost:10001/tango/rest/rc4
 
 # II. Waltz (ex. TangoWebapp) installation guide
 
-1. Download and extract [Apache Tomcat 8.5.31](https://tomcat.apache.org/download-80.cgi#8.5.31) (_.zip_ – for Windows, _.tar.gz_ – for Linux) in you folder with REST.
+1. Download and extract [Apache Tomcat 8.5.31](https://tomcat.apache.org/download-80.cgi#8.5.31) (_.zip_ – for Windows, _.tar.gz_ – for Linux) in your folder with REST.
 
 2. Download _.war_ file of [Waltz v0.4.2](https://github.com/tango-controls/tango-webapp/releases/download/v0.4.2/TangoWebapp.war) into /home/user/bin/apache-tomcat-8.5.31/webapps/
 

@@ -232,7 +232,7 @@ Replace the `this.$ready.push` with following:
 Note, here we delete _setInterval_ in $ready function and add _run_ method:
 
 
-Using _TangoWebappPlatform.mixin.Runnable_ will handle a number of situations for you. Like suspending the routine when the widget is not visible. To check this lets use Firefox dev tools:
+_TangoWebappPlatform.mixin.Runnable_ will handle a number of situations for you. Like suspending the routine when the widget is not visible. To check this lets use Firefox dev tools:
 
 3. Switch to Firefox and refrech the page (`F5`). Now open dev tools (`F12`) and switch to the _Network tab_:
 
@@ -242,7 +242,7 @@ You will notice a bunch of requests every second. If you switch to _Settings_ ta
 
 And of course it is a good practice to extract common functionality and re-use it. You can define your own mixins!!!
 
-4. Using dev tools debugger. Very important feature and skill is to debug the code. Lets have a look what we get from the server in when reading our attribute. Switch to _Debugger_ tab look for _my_dashboard.js_, put a break point and switch back to _My Dashboard_ tab in Waltz:
+4. Using dev tools debugger. Very important feature and skill is to debug the code. Lets have a look what we get from the server when reading our attribute. Switch to _Debugger_ tab look for _my_dashboard.js_, put a break point and switch back to _My Dashboard_ tab in Waltz:
 
 ![](images/ide_10.png)
 
@@ -256,7 +256,9 @@ The final version of the code for this exercise is available [here](https://gith
 
 ## 2. Implement custom application
 
-1. Create new jmvc app:
+1. Create new jmvc app in the project root folder:
+
+**NOTE** jmvcc may not be executable, so run: `$> chmod 777 jmvcc`
 
 ```
 $> ./jmvcc jmvc/generate/app my_app
@@ -274,9 +276,11 @@ $>
 
 2. Move _my_dashboard.js_ from resources/tango_webapp to resources/my_app folder and copy-n-paste _setup.js_:
 
+**NOTE**: _my_app_ folder may not exist
+
+
 ![](images/ide_11.png)
 
-**NOTE**: _my_app_ folder may not exist
 
 3. Alter the content of _setup.js_:
 
@@ -297,7 +301,7 @@ else if (MVC.env() === 'production') {
     include.apply(include, MyApp.ui._webix_files);
 ```
 
-4. Set up dependencies. Add _include('platform')_ and webix widgets to apps/my_app.js :
+4. Set up dependencies. Add _include('platform')_ in the beginning of of the file and webix widgets to apps/my_app.js :
 
 ```javascript
 //file: apps/my_app.js
