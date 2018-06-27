@@ -505,5 +505,7 @@ Final code for this exercise can be found [here](https://github.com/tango-contro
 # Resources
 
 [1] [Exploring JS](http://exploringjs.com/)
+
 [2] [Waltz platform API references](https://tango-controls.github.io/tango-webapp/)
+
 [3] [webix documentation](https://docs.webix.com/desktop__overview.html)
