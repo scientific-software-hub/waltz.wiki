@@ -374,7 +374,9 @@ buildUI: function(platform){
     });
 }
 ```
-5. Check the result. Switch to Firefox and navigate to `http://localhost:8080/WaltzDev/apps/**my_app**/index.html`
+5. Check the result. Switch to Firefox and navigate to `http://localhost:8080/WaltzDev/apps/my_app/index.html`
+
+**NOTE** `my_app` in the link
 
 ![](images/ide_12.png)
 
