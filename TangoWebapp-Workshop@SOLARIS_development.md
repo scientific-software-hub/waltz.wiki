@@ -77,31 +77,23 @@ In this section we will first develop a new widget (Dashboard) and integrate it 
 })();
 ```
 
-3. Next we need to register our new dashboard among other platform widgets. For this open **setup.js** in resources/tango_webapp and alter its content:
+3. Next we need to register our new dashboard among other platform widgets. For this open **setup.js** in resources/tango_webapp and `'my_dashboard'` to the array of webix files:
 
 ```javascript
-TangoWebapp.ui = {
+//file: resources/webix_widgets/setup.js
+
+TangoWebappPlatform.ui = {
     _webix_files: [
-        "critical_error_no_rest",
-        "settings",
-        "devices_tree","device_tree",
-        "plot", "device_control_panel",
-        "tango_host_view",
-        "device_view", "device_properties_view", "device_polling_view", "device_events_view",
-        "device_attributes_config_view", "device_logging_view",
+        //...
         "attrs_monitor_view","device_monitor_view","scripting_console",
-        "my_dashboard" //<-- add this
+        "my_dashboard" //<!-- add this
     ]
 };
-
-if (MVC.Browser.Rhino)
-    print("Skipping webix for Rhino");
-else if (MVC.env() === 'production') {
-    include.add(include.add_defaults('../../apps/tango_webapp/webix')); //this file is created during compression
-} else
-    include.apply(include, TangoWebapp.ui._webix_files);
 ```
-This step is required due to limitation of Nashorn (see upcoming presentation)
+
+This array is a list of widgets that are used in the application.
+
+_setup.js_ is required due to limitation of Nashorn (see upcoming presentation)
 
 4. Finally lets add our dashboard to Waltz. Open **main_controller.js** in controllers/tango_webapp. And edit its _buildUI_ function:
 
