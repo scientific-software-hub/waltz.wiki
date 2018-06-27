@@ -5,7 +5,7 @@ Continuation for [Waltz workshop@SOLARIS](https://github.com/tango-controls/tang
 
 ## 1. Implementing simple custom Dashboard
 
-In this section we will first develop a new widget (Dashboard) and integrate it into Waltz. Next we will create a small custom application with this dashboard.
+In this section we will, first, develop a new widget (Dashboard) and integrate it into Waltz. Next, we will create a small custom application with this dashboard.
 
 ### Adding new widget
 
@@ -77,7 +77,7 @@ In this section we will first develop a new widget (Dashboard) and integrate it 
 })();
 ```
 
-3. Next we need to register our new dashboard among other platform widgets. For this open **setup.js** in resources/webix_widgets and add `'my_dashboard'` to the array of webix files:
+3. Next, we need to register our new dashboard among other platform widgets. For this open **setup.js** in resources/webix_widgets and add `'my_dashboard'` to the array of webix files:
 
 ```javascript
 //file: resources/webix_widgets/setup.js
@@ -95,7 +95,7 @@ This array is a list of widgets that are used in the application.
 
 _setup.js_ is required due to limitation of Nashorn (see upcoming presentation)
 
-4. Finally lets add our dashboard to Waltz. Open **main_controller.js** in controllers/tango_webapp. And edit its _buildUI_ function:
+4. Finally, lets add our dashboard to Waltz. Open **main_controller.js** in controllers/tango_webapp. And edit its _buildUI_ function:
 
 ```javascript
 //file: controllers/tango_webapp/main_controller.js
@@ -139,9 +139,9 @@ Here we use existing _ImageView_ from Waltz platform. In the next step we will a
 
 2. Let's update our _PlotWidget_ every second. Add this code to _$ready.push(function(){...})_ in my_dashboard.js. 
 
-Change `localhost` to what you have in Waltz if your Tango Host name differs.
+**NOTE** Change `localhost` to what you have in Waltz if your Tango Host name differs.
 
-Be sure your `sys/tg_test/1` device is exported. If not, execute `/usr/lib/tango/TangoTest test` in Terminal where your Tango Controls locates.
+**NOTE** Be sure your `sys/tg_test/1` device is exported. If not, execute `/usr/lib/tango/TangoTest test` in Terminal where your Tango Controls locates.
 
 
 ```javascript
@@ -178,7 +178,7 @@ Be sure your `sys/tg_test/1` device is exported. If not, execute `/usr/lib/tango
 
 1. Use _Runnable_ mixin to perform the routine. Mixin - a block of code that lets us group declarations we may reuse.  
 
-Inject _TangoWebappPlatform.mixin.Runnable_ into _my_dashboard_ view:
+**Inject** _TangoWebappPlatform.mixin.Runnable_ into _my_dashboard_ view:
 
 ```javascript
     //file: resources/webix_widgets/my_dashboard.js#my_dashboard
@@ -231,12 +231,12 @@ Replace the `this.$ready.push` with following:
         }.bind(this));//very important to bind function to a proper this object
 ```
 
-Note, here we delete _setInterval_ in $ready function and add _run_ method:
+**NOTE** here we delete _setInterval_ in $ready function and add _run_ method:
 
 
-Using _TangoWebappPlatform.mixin.Runnable_ will handle a number of situations for you. Like suspending the routine when the widget is not visible. To check this lets use Firefox dev tools:
+Usage of _TangoWebappPlatform.mixin.Runnable_ will handle a number of situations for you. Like suspending the routine when the widget is not visible. To check this lets use Firefox dev tools:
 
-3. Switch to Firefox and refrech the page (`F5`). Now open dev tools (`F12`) and switch to the _Network tab_:
+3. Switch to Firefox and refresh the page (`F5`). Now open dev tools (`F12`) and switch to the _Network tab_:
 
 ![](images/ide_9.png)
 
@@ -244,13 +244,13 @@ You will notice a bunch of requests every second. If you switch to _Settings_ ta
 
 And of course it is a good practice to extract common functionality and re-use it. You can define your own mixins!!!
 
-4. Using dev tools debugger. Very important feature and skill is to debug the code. Lets have a look what we get from the server in when reading our attribute. Switch to _Debugger_ tab look for _my_dashboard.js_, put a break point and switch back to _My Dashboard_ tab in Waltz:
+4. Using dev tools debugger. Very important feature and skill - to debug the code. Lets have a look what we get from the server when reading our attribute. Switch to _Debugger_ tab look for _my_dashboard.js_, put a break point and switch back to _My Dashboard_ tab in Waltz:
 
 ![](images/ide_10.png)
 
 ### Add functional test.
 
-1. First generate a new test stub:
+1. First generate a new test stub in your project root:
 
 ```bash
 $>  ./jmvcc jmvc/generate/test functional test_my_dashboard
@@ -264,7 +264,7 @@ Generating ... test/functional/test_my_dashboard_test.js
 $>
 ```
 
-2. The later command will add a new file in test/functional folder. Alter its content as follows:
+This command will add a new file in test/functional folder. Alter its content as follows:
 
 ```javascript
 new Test.Functional('test_my_dashboard',{
@@ -287,7 +287,7 @@ In this test we will simply open a new webix window with our dashboard.
 
 Now we need to enable this test and run the application in test mode:
 
-3. Add `'test_my_dashboard'` line into apps/tango_webapp/test.js
+2. Add `'test_my_dashboard'` line into apps/tango_webapp/test.js
 
 ```javascript
 //file: apps/tango_webapp/test.js
@@ -299,7 +299,7 @@ include.functional_tests(
 );
 ```
 
-4. Enable test mode in apps/tango_webapp/index.html:
+3. Enable test mode in apps/tango_webapp/index.html:
 
 ```html
 <!-- file: apps/tango_webapp/index.html-->
@@ -308,7 +308,7 @@ include.functional_tests(
 <script type="text/javascript" src="../../jmvc/include.js?tango_webapp,test"></script> <!-- replace development with test -->
 ```
 
-5. Switch to Firefox and refresh the page (`F5`). A test console will popup. Wait until all tests are loaded, switch to _Functional_ tab, scroll to _my_dashboard_ test and run it:
+4. Switch to Firefox and refresh the page (`F5`). A test console will popup. Wait until all tests are loaded, switch to _Functional_ tab, scroll to _my_dashboard_ test and run it:
 
 ![](images/ide_17.png)
 
@@ -318,7 +318,7 @@ The final version of the code for this exercise is available [here](https://gith
 
 ## 2. Implement custom application
 
-1. Create new jmvc app:
+1. Create new jmvc app in the project root:
 
 ```
 $> ./jmvcc jmvc/generate/app my_app
@@ -374,25 +374,13 @@ buildUI: function(platform){
     });
 }
 ```
-5. Check the result. Switch to Firefox and navigate to `http://localhost:8080/WaltzDev/apps/my_app/index.html`
+5. Check the result. Switch to Firefox and navigate to `http://localhost:8080/WaltzDev/apps/**my_app**/index.html`
 
 ![](images/ide_12.png)
 
 ### Packaging application
 
-1. Compress my_app:
-
-```bash
-$> ./jmvcc apps/my_app/compress.js
-...
-<<<<<< Compiler output end.
-Compressed to 'apps/my_app/production.js'.
-Executing compiler with arguments: [--js, resources/my_app/../tango_webapp/critical_error_no_rest.js, --js, resources/my_app/../tango_webapp/plot.js, --js, resources/my_app/my_dashboard.js, --js_output_file, apps/my_app/webix.js, --strict_mode_input=false]
-Compressed to 'apps/my_app/webix.js'.
-$>
-```
-
-4. Packaging. Create _assemble_ script in the project root folder:
+Packaging. Create _assemble_ script in the project root folder:
 
 ```
 var buildDir = "build/work";
@@ -436,7 +424,9 @@ Total time: 0 seconds
 $>
 ```
 
-TangoWebapp.war file can now be deployed to tomcat. But it is a good idea to automatize this process. See next section.
+TangoWebapp.war file can now be deployed to tomcat (you can find it in `/build/distributions/`). But it is a good idea to automatize this process. See next section.
+
+
 
 ### Continuous integration
 
@@ -448,11 +438,11 @@ Final code for this exercise can be found [here](https://github.com/tango-contro
 
 ## 3. Applying custom styles
 
-1. Go to webix skin builder:
+1. Go to the [webix skin builder](https://webix.com/skin-builder/):
 
 ![](images/ide_13.png)
 
-2. Play with different style themes. We will choose _material_ and adjust background color and download the resulting theme:
+2. Play with different style themes. We will choose _material_ and adjust background color/view color and download the resulting theme:
 
 ![](images/ide_14.png)
 
