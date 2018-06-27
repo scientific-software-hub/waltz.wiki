@@ -119,6 +119,10 @@ Finally switch back to _Server_ tab and choose _Update classes and resources_ on
 
 the later will allow source update on the fly i.e. changes to _.js_ files will be fetched by Tomcat automatically once you switch to the browser.
 
+5. Finally set JavaScript language flavour to Nashorn: _File_ -> _Settings..._ -> put _javascript_ into search box -> _Languages & Frameworks_ -> _JavaScript_ -> select _Nashorn JS_ in the drop-down list
+
+![](images/ide_16.png)
+
 Now IntelliJ IDEA is ready for development.
 
 Continue to the [development section](https://github.com/tango-controls/tango-webapp/wiki/TangoWebapp-Workshop@SOLARIS_development)
