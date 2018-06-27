@@ -83,9 +83,13 @@ Here we have created a webix.protoUI _my_dashboard_ -- a stub for a smart compon
 **READ MORE**:
 
 [1] [webix.protoUI](https://docs.webix.com/desktop__custom_component.html)
+
 [2] [webix.ui.layout](https://docs.webix.com/api__refs__ui.layout.html)
+
 [3] [webix mixins -- building blocks for existing and new components](https://docs.webix.com/api__toc__ui_mixins.html)
+
 [4] [webix.IdSpace](https://docs.webix.com/api__refs__idspace.html)
+
 
 3. Next, we need to register our new dashboard among other platform widgets. For this open **setup.js** in resources/webix_widgets and add `'my_dashboard'` to the array of webix files:
 
