@@ -7,7 +7,7 @@ Continuation for [Waltz workshop@SOLARIS](https://github.com/tango-controls/tang
 
 In this section we will, first, develop a new widget (Dashboard) and integrate it into Waltz. Next, we will create a small custom application with this dashboard.
 
-### Adding new widget
+### Adding a new widget
 
 1. Create new _.js_ file in resources/webix_widgets and name it **my_dashboard.js**
 
@@ -67,8 +67,9 @@ In this section we will, first, develop a new widget (Dashboard) and integrate i
             }
         }
     // webix.IdSpace is required to isolate ids within this component
-    , webix.IdSpace, webix.ui.layout);
+    , webix.IdSpace, webix.ui.layout);//this component extends webix layout -- an empty view
 
+    //this function will be available globally i.e. exports our dashboard
     newMyDashboard = function(config){
         return webix.extend({
             view: 'my_dashboard'
@@ -76,6 +77,15 @@ In this section we will, first, develop a new widget (Dashboard) and integrate i
     }
 })();
 ```
+
+Here we have created a webix.protoUI _my_dashboard_ -- a stub for a smart component of our new dashboard that extends webix layout. We also extends its functionality injecting _webix.IdSpace_ mixin.
+
+**READ MORE**:
+
+[1] [webix.protoUI](https://docs.webix.com/desktop__custom_component.html)
+[2] [webix.ui.layout](https://docs.webix.com/api__refs__ui.layout.html)
+[3] [webix mixins -- building blocks for existing and new components](https://docs.webix.com/api__toc__ui_mixins.html)
+[4] [webix.IdSpace](https://docs.webix.com/api__refs__idspace.html)
 
 3. Next, we need to register our new dashboard among other platform widgets. For this open **setup.js** in resources/webix_widgets and add `'my_dashboard'` to the array of webix files:
 
@@ -104,13 +114,14 @@ _setup.js_ is required due to limitation of Nashorn (see upcoming presentation)
             //...
 
             ui_builder.set_right_item(TangoWebapp.ui.newDeviceControlPanel(platform_api.context));
-            //add this to buildUI function
+            //add this to buildUI function -->
             ui_builder.add_mainview_item(
                 {
                     header: "<span class='webix_icon fa-dashboard'></span> My Dashboard",
                     borderless: true,
                     body: newMyDashboard({id: 'my_dashboard'})
                 });
+            //<--
 ```
 
 5. Run Tomcat in IntelliJ IDEA (if not yet started and be sure REST is started) and check the result:
@@ -170,6 +181,10 @@ Here we use existing _ImageView_ from Waltz platform. In the next step we will a
     }.bind(this),1000);
 ```
 
+**Read more**
+
+[1] [webix.promise](https://docs.webix.com/helpers__ajax_operations.html#promiseapiforajaxrequests)
+
 3. Check the result. Switch to Firefox and refresh the page (`F5`):
 
 ![](images/ide_8.png)
@@ -184,7 +199,7 @@ Here we use existing _ImageView_ from Waltz platform. In the next step we will a
     //file: resources/webix_widgets/my_dashboard.js#my_dashboard
 
     //code line # ~76
-    , TangoWebappPlatform.mixin.Runnable, webix.ui.layout);//<-- add TangoWebappPlatform.mixin.Runnable
+    , TangoWebappPlatform.mixin.Runnable, webix.IdSpace, webix.ui.layout);//<-- add TangoWebappPlatform.mixin.Runnable
 ```
 
 2. Insert _run_ method before `$init:function(config){...}`.
@@ -195,8 +210,8 @@ Here we use existing _ImageView_ from Waltz platform. In the next step we will a
         var $$plot = $$(this).$$('mydashboard.plot');
         //note this.
         this.attr.then(function(attr){
-            return attr.read();
-        })
+                return attr.read();
+            })
             .then(function(value){
                 $$plot.update(value)
             })
@@ -227,7 +242,7 @@ Replace the `this.$ready.push` with following:
                     return device.fetchAttr('double_image_ro')
                 });
             //start the routine
-            this.start();
+            this.start();//this function is defined in Runnable mixin
         }.bind(this));//very important to bind function to a proper this object
 ```
 
@@ -269,7 +284,7 @@ This command will add a new file in test/functional folder. Alter its content as
 ```javascript
 new Test.Functional('test_my_dashboard',{
    test_truth: function() {
-       var dashboard = {view: 'my_dashboard', id: 'my_dashboard_test'};
+       var dashboard = newMyDashboard({id:'my_dashboard_test'});
        webix.ui({
            view: 'window',
            close: true,
@@ -286,6 +301,10 @@ new Test.Functional('test_my_dashboard',{
 In this test we will simply open a new webix window with our dashboard.
 
 Now we need to enable this test and run the application in test mode:
+
+**Read more**
+
+[1] [webix.window](https://docs.webix.com/api__refs__ui.window.html)
 
 2. Add `'test_my_dashboard'` line into apps/tango_webapp/test.js
 
@@ -314,7 +333,7 @@ include.functional_tests(
 
 The final version of the code for this exercise is available [here](https://github.com/tango-controls/tango-webapp/pull/140)
 
-[Live demo](http://ec2-35-156-104-8.eu-central-1.compute.amazonaws.com:8080/workshop-solaris-1)
+[Live demo >>](http://ec2-35-156-104-8.eu-central-1.compute.amazonaws.com:8080/workshop-solaris-1)
 
 ## 2. Implement custom application
 
@@ -334,7 +353,7 @@ Make sure to add new files to your application and test file!
 $>
 ```
 
-2. Set up dependencies. Add _include('platform')_ and webix widgets to apps/my_app.js :
+2. Set up dependencies. Add `include('platform')` and webix widgets to apps/my_app.js :
 
 ```javascript
 //file: apps/my_app.js
@@ -364,6 +383,9 @@ include(function(){
 4. Replace _main_controller.js#load_ function with _buildUI_ in controllers/my_app/main_controller.js:
 
 ```javascript
+//file: controllers/my_app/main_controller.js
+
+//replace load function
 buildUI: function(platform){
     var ui_builder = platform.ui_builder;
 
@@ -424,7 +446,7 @@ Total time: 0 seconds
 $>
 ```
 
-TangoWebapp.war file can now be deployed to tomcat (you can find it in `/build/distributions/`). But it is a good idea to automatize this process. See next section.
+`build/distributions/TangoWebapp.war` file can now be deployed to tomcat. But it is a good idea to automatize this process. See next section.
 
 
 
@@ -434,11 +456,11 @@ TangoWebapp.war file can now be deployed to tomcat (you can find it in `/build/d
 
 Final code for this exercise can be found [here](https://github.com/tango-controls/tango-webapp/pull/141)
 
-[Live demo](http://ec2-35-156-104-8.eu-central-1.compute.amazonaws.com:8080/workshop-solaris-2/apps/my_app/index.html)
+[Live demo >>](http://ec2-35-156-104-8.eu-central-1.compute.amazonaws.com:8080/workshop-solaris-2/apps/my_app/index.html)
 
 ## 3. Applying custom styles
 
-1. Go to the [webix skin builder](https://webix.com/skin-builder/):
+1. Go to the webix skin builder [link](https://webix.com/skin-builder/):
 
 ![](images/ide_13.png)
 
