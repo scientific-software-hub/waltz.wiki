@@ -124,7 +124,7 @@ _setup.js_ is required due to limitation of Nashorn (see upcoming presentation)
 1. Replace _newPlotWidget_ function from the previous part with the following:
 
 ```javascript
-    //file: resources/tango_webapp/my_dashboard.js
+    //file: resources/webix_widgets/my_dashboard.js
 
     //this function is private to this module
     var newPlotWidget=function(){
