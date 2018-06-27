@@ -470,16 +470,25 @@ Final code for this exercise can be found [here](https://github.com/tango-contro
 
 ![](images/ide_14.png)
 
-3. Unpack _.css_ file to stylesheets folder and enable it in _index.html_ (apps/my_app folder) adding:
+3. Unpack downloaded archive into stylesheets folder and enable the new skin in _index.html_ (apps/my_app folder) adding:
 
 ```html
+<!-- file: apps/my_app/index.html -->
+
 <!--<link rel="stylesheet" href="https://cdn.webix.com/5.2/skins/aircompact.css" type="text/css">-->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <link rel="stylesheet" href="../../stylesheets/webix.css" type="text/css">
-<script type="text/javascript" src="../../stylesheets/skin.js"></script>
+
+<!-- ... -->
+<script type="text/javascript" src="https://cdn.webix.com/5.2/webix_debug.js"></script>
+<script type="text/javascript" src="../../stylesheets/skin.js"></script><!-- add this -->
 ```
 
 4. Check the result:
 
 ![](images/ide_15.png)
+
+**Read more**
+
+[1] [webix skins](https://docs.webix.com/desktop__skins.html)
 
