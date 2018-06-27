@@ -342,7 +342,7 @@ The final version of the code for this exercise is available [here](https://gith
 
 [Live demo >>](http://ec2-35-156-104-8.eu-central-1.compute.amazonaws.com:8080/workshop-solaris-1)
 
-## 2. Implement custom application
+# V. Developing custom application using Waltz (ex. TangoWebapp) platform
 
 1. Create new jmvc app in the project root:
 
