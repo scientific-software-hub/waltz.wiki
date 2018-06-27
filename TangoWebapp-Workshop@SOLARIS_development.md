@@ -66,7 +66,8 @@ In this section we will first develop a new widget (Dashboard) and integrate it 
                 }.bind(this));//very important to bind function to a proper this object
             }
         }
-    , webix.ui.layout);
+    // webix.IdSpace is required to isolate ids within this component
+    , webix.IdSpace, webix.ui.layout);
 
     newMyDashboard = function(config){
         return webix.extend({
@@ -147,7 +148,7 @@ Be sure your `sys/tg_test/1` device is exported. If not, execute `/usr/lib/tango
     //file: resources/tango_webapp/my_dashboard.js#$init
 
     //store our plot widget reference for later use
-    var plot = $$('mydashboard.plot');
+    var plot = $$(this).$$('mydashboard.plot');
     //store attr promise for later use
     var attr = PlatformContext.rest.fetchHost('localhost:10000')
         .then(function(host){
@@ -191,12 +192,13 @@ Inject _TangoWebappPlatform.mixin.Runnable_ into _my_dashboard_ view:
 ```javascript
     //NEW CODE HERE!!!
     run:function(){
+        var $$plot = $$(this).$$('mydashboard.plot');
         //note this.
         this.attr.then(function(attr){
             return attr.read();
         })
             .then(function(value){
-                $$('mydashboard.plot').update(value)
+                $$plot.update(value)
             })
             .fail(function(err){
                 TangoWebappHelpers.error("Could not read attribute", err);
@@ -246,7 +248,69 @@ And of course it is a good practice to extract common functionality and re-use i
 
 ![](images/ide_10.png)
 
-5. Adding functional test
+### Add functional test.
+
+1. First generate a new test stub:
+
+```bash
+$>  ./jmvcc jmvc/generate/test functional test_my_dashboard
+Generating ... test/functional/test_my_dashboard_test.js
+
+              Done!
+
+
+              Make sure to add to your application files!
+
+$>
+```
+
+2. The later command will add a new file in test/functional folder. Alter its content as follows:
+
+```javascript
+new Test.Functional('test_my_dashboard',{
+   test_truth: function() {
+       var dashboard = {view: 'my_dashboard', id: 'my_dashboard_test'};
+       webix.ui({
+           view: 'window',
+           close: true,
+           width: 800,
+           height:600,
+           body: dashboard
+       }).show();
+
+       this.assert(true);
+   }
+});
+```
+
+In this test we will simply open a new webix window with our dashboard.
+
+Now we need to enable this test and run the application in test mode:
+
+3. Add `'test_my_dashboard'` line into apps/tango_webapp/test.js
+
+```javascript
+//file: apps/tango_webapp/test.js
+
+include.functional_tests(
+    //...
+    'tango_webapp/attrs_monitor_view',
+    'test_my_dashboard' //<!--
+);
+```
+
+4. Enable test mode in apps/tango_webapp/index.html:
+
+```html
+<!-- file: apps/tango_webapp/index.html-->
+
+<!--<script type="text/javascript" src="../../jmvc/include.js?tango_webapp,development"></script>-->
+<script type="text/javascript" src="../../jmvc/include.js?tango_webapp,test"></script> <!-- replace development with test -->
+```
+
+5. Switch to Firefox and refresh the page (`F5`). A test console will popup. Wait until all tests are loaded, switch to _Functional_ tab, scroll to _my_dashboard_ test and run it:
+
+![](images/ide_17.png)
 
 //TODO
 
