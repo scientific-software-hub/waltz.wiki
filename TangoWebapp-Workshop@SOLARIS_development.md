@@ -1,5 +1,11 @@
 Continuation for [Waltz workshop@SOLARIS](https://github.com/tango-controls/tango-webapp/wiki/TangoWebapp-Workshop@SOLARIS)
 
+## Prerequisites
+
+1) Install Tango Controls 
+2) [Install Tango REST server](https://github.com/tango-controls/tango-webapp/wiki/TangoWebapp-Workshop@SOLARIS#i-mtangorestserver-installation-guide)
+3) Setup your IDE ([IntelliJ IDEA](https://github.com/tango-controls/tango-webapp/wiki/TangoWebapp-Workshop@SOLARIS#iii-ide-setup))
+
 # IV. Developing custom application using Waltz (ex. TangoWebapp) platform
 
 
@@ -495,3 +501,9 @@ $>
 Final code for this exercise can be found [here](https://github.com/tango-controls/tango-webapp/pull/141)
 
 [Live demo >>](http://ec2-35-156-104-8.eu-central-1.compute.amazonaws.com:8080/workshop-solaris-2/apps/my_app/index.html)
+
+# Resources
+
+[1] [Exploring JS](http://exploringjs.com/)
+[2] [Waltz platform API references](https://tango-controls.github.io/tango-webapp/)
+[3] [webix documentation](https://docs.webix.com/desktop__overview.html)
