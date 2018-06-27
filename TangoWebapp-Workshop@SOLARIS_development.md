@@ -98,18 +98,26 @@ _setup.js_ is required due to limitation of Nashorn (see upcoming presentation)
 4. Finally lets add our dashboard to Waltz. Open **main_controller.js** in controllers/tango_webapp. And edit its _buildUI_ function:
 
 ```javascript
-    //add this to buildUI function
-    ui_builder.add_mainview_item(
-        {
-            header: "<span class='webix_icon fa-dashboard'></span> My Dashboard",
-            borderless: true,
-            body: newMyDashboard({id: 'my_dashboard'})
-        });
+//file: controllers/tango_webapp/main_controller.js
+
+    buildUI: function (platform_api) {
+            //...
+
+            ui_builder.set_right_item(TangoWebapp.ui.newDeviceControlPanel(platform_api.context));
+            //add this to buildUI function
+            ui_builder.add_mainview_item(
+                {
+                    header: "<span class='webix_icon fa-dashboard'></span> My Dashboard",
+                    borderless: true,
+                    body: newMyDashboard({id: 'my_dashboard'})
+                });
 ```
 
 5. Run Tomcat in IntelliJ IDEA (if not yet started and be sure REST is started) and check the result:
 
 ![](images/ide_7.png)
+
+**IMPORTANT**: run Tomcat from IntelliJ IDEA, **NOT** from Terminal. Otherwise Tomcat won't update sources and may not deploy proper application at all.
 
 ### adding plot to the new widget
 
