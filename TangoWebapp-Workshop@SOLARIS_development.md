@@ -44,6 +44,7 @@ In this section we will, first, develop a new widget (Dashboard) and integrate i
                     rows:[
                         {},
                         {
+                            gravity: 3,
                             cols:[
                                 {},
                                 //call of the functuon. It is a good idea to move parts of the UI to a dedicated functions
