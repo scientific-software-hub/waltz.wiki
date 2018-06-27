@@ -4,7 +4,7 @@ Continuation for [Waltz workshop@SOLARIS](https://github.com/tango-controls/tang
 
 1) Install Tango Controls 
 2) [Install Tango REST server](https://github.com/tango-controls/tango-webapp/wiki/TangoWebapp-Workshop@SOLARIS#i-mtangorestserver-installation-guide)
-3) Setup your IDE ([IntelliJ IDEA](https://github.com/tango-controls/tango-webapp/wiki/TangoWebapp-Workshop@SOLARIS#iii-ide-setup))
+3) [Setup your IDE](https://github.com/tango-controls/tango-webapp/wiki/TangoWebapp-Workshop@SOLARIS#iii-ide-setup)
 
 # IV. Developing custom application using Waltz (ex. TangoWebapp) platform
 
