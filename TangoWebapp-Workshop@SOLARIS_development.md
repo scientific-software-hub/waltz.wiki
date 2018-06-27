@@ -77,7 +77,7 @@ In this section we will first develop a new widget (Dashboard) and integrate it 
 })();
 ```
 
-3. Next we need to register our new dashboard among other platform widgets. For this open **setup.js** in resources/tango_webapp and add `'my_dashboard'` to the array of webix files:
+3. Next we need to register our new dashboard among other platform widgets. For this open **setup.js** in resources/webix_widgets and add `'my_dashboard'` to the array of webix files:
 
 ```javascript
 //file: resources/webix_widgets/setup.js
@@ -145,7 +145,7 @@ Be sure your `sys/tg_test/1` device is exported. If not, execute `/usr/lib/tango
 
 
 ```javascript
-    //file: resources/tango_webapp/my_dashboard.js#$init
+    //file: resources/webix_widgets/my_dashboard.js#$init
 
     //store our plot widget reference for later use
     var plot = $$(this).$$('mydashboard.plot');
@@ -181,7 +181,7 @@ Be sure your `sys/tg_test/1` device is exported. If not, execute `/usr/lib/tango
 Inject _TangoWebappPlatform.mixin.Runnable_ into _my_dashboard_ view:
 
 ```javascript
-    //file: resources/tango_webapp/my_dashboard.js#my_dashboard
+    //file: resources/webix_widgets/my_dashboard.js#my_dashboard
 
     //code line # ~76
     , TangoWebappPlatform.mixin.Runnable, webix.ui.layout);//<-- add TangoWebappPlatform.mixin.Runnable
