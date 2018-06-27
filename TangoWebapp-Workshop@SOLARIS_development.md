@@ -456,10 +456,6 @@ $>
 
 1. Move _assemble_ script to jmvc/ folder. Now Travis will automatically build my_app every time new code is pushed to GitHub.
 
-Final code for this exercise can be found [here](https://github.com/tango-controls/tango-webapp/pull/141)
-
-[Live demo >>](http://ec2-35-156-104-8.eu-central-1.compute.amazonaws.com:8080/workshop-solaris-2/apps/my_app/index.html)
-
 ## 3. Applying custom styles
 
 1. Go to the webix skin builder [link](https://webix.com/skin-builder/):
@@ -492,3 +488,6 @@ Final code for this exercise can be found [here](https://github.com/tango-contro
 
 [1] [webix skins](https://docs.webix.com/desktop__skins.html)
 
+Final code for this exercise can be found [here](https://github.com/tango-controls/tango-webapp/pull/141)
+
+[Live demo >>](http://ec2-35-156-104-8.eu-central-1.compute.amazonaws.com:8080/workshop-solaris-2/apps/my_app/index.html)
