@@ -6,10 +6,7 @@ Continuation for [Waltz workshop@SOLARIS](https://github.com/tango-controls/tang
 2) [Install Tango REST server](https://github.com/tango-controls/tango-webapp/wiki/TangoWebapp-Workshop@SOLARIS#i-mtangorestserver-installation-guide)
 3) [Setup your IDE](https://github.com/tango-controls/tango-webapp/wiki/TangoWebapp-Workshop@SOLARIS#iii-ide-setup)
 
-# IV. Developing custom application using Waltz (ex. TangoWebapp) platform
-
-
-## 1. Implementing simple custom Dashboard
+# IV. Developing custom dashboard for Waltz (ex. TangoWebapp)
 
 In this section we will, first, develop a new widget (Dashboard) and integrate it into Waltz. Next, we will create a small custom application with this dashboard.
 
