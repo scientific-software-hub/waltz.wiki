@@ -502,7 +502,9 @@ Final code for this exercise can be found [here](https://github.com/tango-contro
 
 # VI. Advanced exercise
 
-## Automatically switch data source for our widget when user clicks on image attribute in Device tree view
+## Data binding 
+
+_//TODO_: Automatically switch data source for our widget when user clicks on an image attribute in the Device tree view
 
 # Resources
 
