@@ -500,6 +500,10 @@ Final code for this exercise can be found [here](https://github.com/tango-contro
 
 [Live demo >>](http://ec2-35-156-104-8.eu-central-1.compute.amazonaws.com:8080/workshop-solaris-2/apps/my_app/index.html)
 
+# VI. Advanced exercise
+
+## Automatically switch data source for our widget when user clicks on image attribute in Device tree view
+
 # Resources
 
 [1] [Exploring JS](http://exploringjs.com/)
