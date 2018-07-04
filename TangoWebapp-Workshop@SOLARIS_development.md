@@ -1,9 +1,12 @@
 Continuation for [Waltz workshop@SOLARIS](https://github.com/tango-controls/tango-webapp/wiki/TangoWebapp-Workshop@SOLARIS)
 
-# IV. Developing custom application using Waltz (ex. TangoWebapp) platform
+## Prerequisites
 
+1) Install Tango Controls 
+2) [Install Tango REST server](https://github.com/tango-controls/tango-webapp/wiki/TangoWebapp-Workshop@SOLARIS#i-mtangorestserver-installation-guide)
+3) [Setup your IDE](https://github.com/tango-controls/tango-webapp/wiki/TangoWebapp-Workshop@SOLARIS#iii-ide-setup)
 
-## 1. Implementing simple custom Dashboard
+# IV. Developing custom dashboard for Waltz (ex. TangoWebapp)
 
 In this section we will, first, develop a new widget (Dashboard) and integrate it into Waltz. Next, we will create a small custom application with this dashboard.
 
@@ -41,6 +44,7 @@ In this section we will, first, develop a new widget (Dashboard) and integrate i
                     rows:[
                         {},
                         {
+                            gravity: 3,
                             cols:[
                                 {},
                                 //call of the functuon. It is a good idea to move parts of the UI to a dedicated functions
@@ -83,9 +87,13 @@ Here we have created a webix.protoUI _my_dashboard_ -- a stub for a smart compon
 **READ MORE**:
 
 [1] [webix.protoUI](https://docs.webix.com/desktop__custom_component.html)
+
 [2] [webix.ui.layout](https://docs.webix.com/api__refs__ui.layout.html)
+
 [3] [webix mixins -- building blocks for existing and new components](https://docs.webix.com/api__toc__ui_mixins.html)
+
 [4] [webix.IdSpace](https://docs.webix.com/api__refs__idspace.html)
+
 
 3. Next, we need to register our new dashboard among other platform widgets. For this open **setup.js** in resources/webix_widgets and add `'my_dashboard'` to the array of webix files:
 
@@ -335,7 +343,7 @@ The final version of the code for this exercise is available [here](https://gith
 
 [Live demo >>](http://ec2-35-156-104-8.eu-central-1.compute.amazonaws.com:8080/workshop-solaris-1)
 
-## 2. Implement custom application
+# V. Developing custom application using Waltz (ex. TangoWebapp) platform
 
 1. Create new jmvc app in the project root:
 
@@ -491,3 +499,21 @@ $>
 Final code for this exercise can be found [here](https://github.com/tango-controls/tango-webapp/pull/141)
 
 [Live demo >>](http://ec2-35-156-104-8.eu-central-1.compute.amazonaws.com:8080/workshop-solaris-2/apps/my_app/index.html)
+
+# VI. Advanced exercise
+
+## Data binding 
+
+Automatically switch data source for our widget when user clicks on an image attribute in the Device tree view
+
+## Responsive design
+
+Test application for design responsiveness using dev tools
+
+# Resources
+
+[1] [Exploring JS](http://exploringjs.com/)
+
+[2] [Waltz platform API references](https://tango-controls.github.io/tango-webapp/)
+
+[3] [webix documentation](https://docs.webix.com/desktop__overview.html)
