@@ -1,3 +1,13 @@
+# Slides
+
+1. [Introduction](slides/Solaris2018/1.Introduction.pdf)
+
+2. [Web/REST](slides/Solaris2018/2.Web.pdf)
+
+3. [Tango REST Server - mtangorest.server](slides/Solaris2018/3.Server.pdf)
+
+4. [Waltz (ex. TangoWebapp) aka client](slides/Solaris2018/4.Client.pdf)
+
 ## Prerequisites
 
 1. Install OpenJDK-8 -- Java Development Kit. For Debian/Ubuntu:
