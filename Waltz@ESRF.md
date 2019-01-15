@@ -2,6 +2,8 @@
 
 Organized on 01/02/2019.
 
+***
+
 Course programme:
 
 ## I. Waltz as a product overview (presentation + live demo) [1h]
@@ -33,3 +35,23 @@ Course programme:
 ## V. Conclusions
 ## VI. Q&A session
 
+
+***
+
+
+## Software requirements:
+
+Debian 9 VM
+ 
+For Waltz development:
+- OpenJDK 8
+- Java build tools: ant, maven
+- IntelliJ IDEA Ultimate Edition (may be used in trial mode for free)
+- Apache Tomcat > 8.5 or 9 (standalone distribution i.e. not from debian repo)
+- Chrome/Firefox
+ 
+For testing and demos:
+- Tango environment available through network or locally (TangoTest, TangoAccessControl, TangoDB)
+ 
+For http2 (which is an advanced topic and maybe skipped based on the workshop's progress)
+- libtcnative-2 (>1.2.14)
