@@ -10,13 +10,13 @@ OpenJDK Runtime Environment (build 1.8.0_162-8u162-b12-1~bpo8+1-b12)
 OpenJDK 64-Bit Server VM (build 25.162-b12, mixed mode)
 ```
 
-# I. mTangoREST.server installation guide
+# I. rest-server installation guide
 
 __If you use Windows__, visit Tango docs page with [Waltz (ex. TangoWebapp) installation tutorial](http://tango-controls.readthedocs.io/en/latest/tutorials-and-howtos/tutorials/install-tango-webapp.html)
 
 __If you use Linux__, follow next steps.
 
-1. Download [mTangoREST.server-rc4-2.7.jar](https://github.com/Ingvord/mtangorest.server/releases/download/mtangorest.server-rc4-2.7/mtangorest.server-rc4-2.7.jar). Save it in folder where you keep your Tango server executable files (possibly where Starter device can find it), e.g. /home/user/bin.
+1. Download [rest-server-1.6.jar](https://github.com/tango-controls/rest-server/releases/download/rest-server-1.6/rest-server-1.6.jar). Save it in folder where you keep your Tango server executable files (possibly where Starter device can find it), e.g. /home/user/bin.
 2. Next to the downloaded _.jar_ create a bash script with the name __TangoRestServer__ (this name is important for the future integration with Astor and other Tango tools) and put there
 
 ```bash
@@ -31,7 +31,7 @@ echo "Using USERNAME=$USERNAME"
 JAVA_OPTS="-Xmx4G -Xshare:off -XX:+UseG1GC -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5009"
 echo "Using JAVA_OPTS=$JAVA_OPTS"
 
-/usr/bin/java -jar $JAVA_OPTS -DTANGO_HOST=$TANGO_HOST /home/$USERNAME/bin/mtangorest.server-rc4-2.7.jar -nodb -dlist test/rest/0
+/usr/bin/java -jar $JAVA_OPTS -DTANGO_HOST=$TANGO_HOST /home/$USERNAME/bin/rest-server-1.6.jar -nodb -dlist test/rest/0
 ```
 
 3. To make this file executable, in Terminal go to the folder and execute
