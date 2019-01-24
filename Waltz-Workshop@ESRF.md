@@ -109,7 +109,7 @@ Add a new local Tomcat run configuration:
 
 ![](images/ide_1.png)
 
-Setup a new Tomcat application server - just add Apache Tomcat base folder (the one you extracted in [I. rest-server installation guide](https://github.com/tango-controls/waltz/wiki/Waltz-Workshop@ESRF#i-mtangorestserver-installation-guide))
+Setup a new Tomcat application server - just add Apache Tomcat base folder (the one you extracted in [I. rest-server installation guide](https://github.com/tango-controls/waltz/wiki/Waltz-Workshop@ESRF#i-rest-server-installation-guide))
 
 ![](images/ide_2.png)
 
