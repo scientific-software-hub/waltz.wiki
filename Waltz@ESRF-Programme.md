@@ -2,6 +2,17 @@
 
 Organized on 01/02/2019.
 
+## Slides
+
+1. [Introduction](https://www.slideshare.net/secret/x32bfXKZD8HpZV)
+
+2. [Web/REST/Frontend](https://www.slideshare.net/secret/3MrXXp3D16y6tm)
+
+3. [Tango REST Server](https://www.slideshare.net/secret/5G0YZzsMmL9W9l)
+
+4. [Waltz as a platform](https://www.slideshare.net/secret/pdHrjwslnGeg5k)
+
+
 ***
 
 Course programme:
