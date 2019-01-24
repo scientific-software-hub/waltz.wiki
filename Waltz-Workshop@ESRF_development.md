@@ -528,7 +528,7 @@ Test application for design responsiveness using dev tools
 
 **NOTE:** to run Tango REST server with HTTP/2.0 a native tomcat HTTPS connector library must be installed. On Ubuntu/Debian it is libtcnative-1 e.g. [Debian 9-bpo](https://packages.debian.org/stretch-backports/libtcnative-1). 
 
-Add SSL certificate properties and restart under a user with read access to certificate's private key TangoRestServer:
+Add SSL certificate properties to TangoRestServer startup script:
 
 ```bash
 
