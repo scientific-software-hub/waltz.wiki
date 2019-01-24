@@ -43,8 +43,16 @@ $> chmod 777 TangoRestServer
 $> ./TangoRestServer
 ```
 5. To test, open new Terminal and execute
-```
-curl -u "tango-cs:tango" http://localhost:10001/tango/rest/rc4
+```bash
+$> curl -u "tango-cs:tango" http://localhost:10001/tango/rest/rc4 | json_pp
+% Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100    93    0    93    0     0   4200      0 --:--:-- --:--:-- --:--:--  4227
+{
+   "rc4" : "http://localhost:10001/tango/rest/rc4",
+   "v10" : "http://localhost:10001/tango/rest/v10"
+}
+$>
 ```
 
 
