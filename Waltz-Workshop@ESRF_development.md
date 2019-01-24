@@ -1,12 +1,12 @@
-Continuation for [Waltz workshop@SOLARIS](https://github.com/tango-controls/tango-webapp/wiki/TangoWebapp-Workshop@SOLARIS)
+This is a continuation for [Waltz workshop@ESRF](https://github.com/tango-controls/waltz/wiki/Waltz-Workshop@ESRF)
 
 ## Prerequisites
 
 1) Install Tango Controls 
-2) [Install Tango REST server](https://github.com/tango-controls/tango-webapp/wiki/TangoWebapp-Workshop@SOLARIS#i-mtangorestserver-installation-guide)
-3) [Setup your IDE](https://github.com/tango-controls/tango-webapp/wiki/TangoWebapp-Workshop@SOLARIS#iii-ide-setup)
+2) [Install Tango REST server](https://github.com/tango-controls/waltz/wiki/Waltz-Workshop@ESRF#i-rest-server-installation-guide)
+3) [Setup your IDE](https://github.com/tango-controls/waltz/wiki/Waltz-Workshop@ESRF#iii-ide-setup)
 
-# IV. Developing custom dashboard for Waltz (ex. TangoWebapp)
+# IV. Developing custom dashboard for Waltz
 
 In this section we will, first, develop a new widget (Dashboard) and integrate it into Waltz. Next, we will create a small custom application with this dashboard.
 
@@ -509,6 +509,65 @@ Automatically switch data source for our widget when user clicks on an image att
 ## Responsive design
 
 Test application for design responsiveness using dev tools
+
+## Debug Tango REST server
+
+1. Run Apache Tomcat from IntelliJ IDEA in debug mode
+
+![](images/debug_rest-server_1.png)
+
+2. Put a breakpoint on a particular Tango JAX-RS resource method e.g. JaxRsDevice#get:
+
+![](images/debug_rest-server_2.png)
+
+3. Now once client accesses Tango JAX-RS Device info rest-server will suspend at the breakpoint:
+
+![](images/debug_rest-server_3.png)
+
+## Run Tango REST server with HTTP/2.0 support
+
+**NOTE:** to run Tango REST server with HTTP/2.0 a native tomcat HTTPS connector library must be installed. On Ubuntu/Debian it is libtcnative-1 e.g. [Debian 9-bpo](https://packages.debian.org/stretch-backports/libtcnative-1). 
+
+Add SSL certificate properties and restart under a user with read access to certificate's private key TangoRestServer:
+
+```bash
+
+#!/bin/bash
+
+echo "Using TANGO_HOST=$TANGO_HOST"
+
+#USERNAME=`whoami`
+USERNAME=ingvord
+echo "Using USERNAME=$USERNAME"
+
+TOMCAT_SSL_CERTIFICATE_FILE=/etc/ssl/certs/ssl-cert-snakeoil.pem
+TOMCAT_SSL_CERTIFICATE_KEY_FILE=/etc/ssl/private/ssl-cert-snakeoil.key
+
+#enable debug
+JAVA_OPTS="-Xmx4G -Xshare:off -XX:+UseG1GC -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5009"
+echo "Using JAVA_OPTS=$JAVA_OPTS"
+
+/usr/bin/java -jar $JAVA_OPTS -DTOMCAT_SSL_CERTIFICATE_FILE=$TOMCAT_SSL_CERTIFICATE_FILE -DTOMCAT_SSL_CERTIFICATE_KEY_FILE=$TOMCAT_SSL_CERTIFICATE_KEY_FILE -DTANGO_HOST=$TANGO_HOST /home/$USERNAME/bin/rest-server-1.6.jar -nodb -dlist test/rest/0
+```
+
+Here we have used pre-generated ssl cert/key from Ubuntu/Debian `ssl-cert` package. This is OK for development, but for production you will need a valid certificate signed by an authority. 
+
+Next run TangoRestServer under root user:
+
+```bash
+$> sudo ./TangoRestServer
+...
+INFO: Starting ProtocolHandler ["http-nio-10001"]
+Jan 24, 2019 3:58:29 PM org.apache.coyote.AbstractProtocol start
+INFO: Starting ProtocolHandler ["https-openssl-apr-10041"]
+DEBUG 2019-01-24 15:58:29,750 [main - test/rest/0 - o.t.w.s.t.TomcatBootstrap] o.t.w.server.tomcat.TomcatBootstrap.bootstrap:82 - Done.
+```
+
+Now if we access Tango REST server on port 10041 it will upgrade communication protocol to HTTP/2.0 aka h2:
+
+![](images/http2_rest-server.png)
+
+If you do not see protocol column in the developer/network window right click on the table header.
 
 # Resources
 
