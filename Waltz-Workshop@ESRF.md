@@ -59,9 +59,9 @@ $>
 
 # II. Waltz (ex. TangoWebapp) installation guide
 
-1. Download and extract [Apache Tomcat 8.5.31](https://tomcat.apache.org/download-80.cgi#8.5.31) (_.zip_ – for Windows, _.tar.gz_ – for Linux) in your folder with REST.
+1. Download and extract [Apache Tomcat 8.5.31](https://tomcat.apache.org/download-80.cgi#8.5.37) (_.zip_ – for Windows, _.tar.gz_ – for Linux) in your folder with REST.
 
-2. Download _.war_ file of [Waltz v0.4.2](https://github.com/tango-controls/tango-webapp/releases/download/v0.4.2/TangoWebapp.war) into /home/user/bin/apache-tomcat-8.5.31/webapps/
+2. Download _.war_ file of [Waltz v0.6.1](https://github.com/tango-controls/waltz/releases/download/v0.6.1/TangoWebapp.war) into /home/user/bin/apache-tomcat-8.5.37/webapps/
 
 3. Start Tomcat in Terminal
 ```
@@ -72,7 +72,7 @@ $> ./startup.sh
 * login: tango-cs
 * pass: tango
 
-Get an error because have to connect to Tango Controls.
+You may get an error because there is no connection to Tango Controls (localhost:10000). 
 
 5. Set a valid Tango Host. In Waltz go to _Setting_ tab (1) -> _Tango hosts_ box -> put __your__ Tango host -> press "+" (2)
 
@@ -80,26 +80,26 @@ Get an error because have to connect to Tango Controls.
 
 # III. IDE Setup
 
-This section describes how to setup [IntelliJ IDEA Ultimate](https://www.jetbrains.com/idea/download/download-thanks.html?platform=linux) for developing using Waltz (ex. TangoWebapp) platform. Setup for other IDEs should be the same in general.
+This section describes how to setup [IntelliJ IDEA Ultimate](https://www.jetbrains.com/idea/download/download-thanks.html?platform=linux) for developing using Waltz platform. Setup for other IDEs should be the same in general.
 
-1. Clone Waltz (ex. TangoWebapp):
+1. Clone Waltz:
 ```
-$> git clone git@github.com:tango-controls/tango-webapp.git
+$> git clone git@github.com:tango-controls/waltz.git
 ```
 
 OR using https (if you have no github account):
 
 ```
-$> git clone https://github.com/tango-controls/tango-webapp.git
+$> git clone https://github.com/tango-controls/waltz.git
 ```
 
-This will create **tango-webapp** folder in the current folder.
+This will create **waltz** folder in the current folder.
 
-2. Open intelliJ IDEA and start a new project using existing source (_File_ -> _New_ -> _Project from existing source..._) and choose cloned tango-webapp folder.
+2. Open intelliJ IDEA and start a new project using existing source (_File_ -> _New_ -> _Project from existing source..._) and choose cloned waltz folder.
 
 3. Add an artifact to your project: _File_ -> _Project Structure..._
 
-Add a new artifact "+" -> _Web Application: Exploded_ and add **tango-webapp** as _Directory content_ to the artifact:
+Add a new artifact "+" -> _Web Application: Exploded_ and add **waltz** as _Directory content_ to the artifact:
 
 ![](images/ide_3.png)
 
@@ -109,15 +109,15 @@ Add a new local Tomcat run configuration:
 
 ![](images/ide_1.png)
 
-Setup a new Tomcat application server - just add Apache Tomcat base folder (the one you extracted in [I. mTangoREST.server installation guide](https://github.com/tango-controls/tango-webapp/wiki/TangoWebapp-Workshop@SOLARIS#i-mtangorestserver-installation-guide))
+Setup a new Tomcat application server - just add Apache Tomcat base folder (the one you extracted in [I. rest-server installation guide](https://github.com/tango-controls/waltz/wiki/Waltz-Workshop@ESRF#i-mtangorestserver-installation-guide))
 
 ![](images/ide_2.png)
 
-Next you need to add TangoWebapp artifact to Tomcat: open _Deployment_ tab and add artifact:
+Next you need to add Waltz artifact to Tomcat: open _Deployment_ tab and add artifact:
 
 ![](images/ide_4.png)
 
-Set context - this is what defines URL at which Waltz will be accessible e.g. `http://localhost:8080/WaltzDev`:
+Set context - this is what defines URL at which Waltz will be accessible e.g. `http://localhost:8080/waltz`:
 
 ![](images/ide_6.png)
 
@@ -133,7 +133,7 @@ the later will allow source update on the fly i.e. changes to _.js_ files will b
 
 Now IntelliJ IDEA is ready for development.
 
-Continue to the [development section](https://github.com/tango-controls/tango-webapp/wiki/TangoWebapp-Workshop@SOLARIS_development)
+Continue to the [development section](https://github.com/tango-controls/waltz/wiki/Waltz-Workshop@ESRF_development)
 
 - - - - - - - - - - - - - - - - - -
 ## More information:
