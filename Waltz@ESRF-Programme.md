@@ -4,13 +4,15 @@ Organized on 01/02/2019.
 
 ## Slides
 
-1. [Introduction](https://www.slideshare.net/secret/x32bfXKZD8HpZV)
+1. [Agenda](https://www.slideshare.net/secret/kf89AmnNKxIWLA)
 
-2. [Web/REST/Frontend](https://www.slideshare.net/secret/3MrXXp3D16y6tm)
+2. [Introduction](https://www.slideshare.net/secret/x32bfXKZD8HpZV)
 
-3. [Tango REST Server](https://www.slideshare.net/secret/5G0YZzsMmL9W9l)
+3. [Web/REST/Frontend](https://www.slideshare.net/secret/3MrXXp3D166tm)
 
-4. [Waltz as a platform](https://www.slideshare.net/secret/pdHrjwslnGeg5k)
+4. [Tango REST Server](https://www.slideshare.net/secret/5G0YZzsMmL9W9l)
+
+5. [Waltz as a platform](https://www.slideshare.net/secret/pdHrjwslnGeg5k)
 
 
 ***
