@@ -19,20 +19,26 @@ Organized on 01/02/2019.
 
 Course programme:
 
-## I. Waltz as a product overview (presentation + live demo) [1h]
+## 8:15 Greeting and Introduction [15']
+
+## 8:30 I. Waltz as a product overview (live demo) [45']
 
    - Introduction
    - UI and Features overview
    - Live demo
    - Q&A
 
-## II. Waltz as a Tango web development platform [1,5h]
+## 9:15 Break
+
+## 9:30 II. Waltz as a Tango web development platform [1h30']
 
    - Introduction in Web-frontend (presentation) [15']
    - Server side overview (Tango REST API & rest-server) (presentation) [30']
    - Client side overview (Waltz) (presentation) [45']
 
-## III. Workshop (practical exercises) [3h]
+## 11:00 Lunch
+
+## 12:00 III. Workshop (practical exercises) [2h]
 
    - Setup workspace 
    - Implementing custom widget
@@ -40,7 +46,9 @@ Course programme:
 
 Practical exercises are [here](https://github.com/tango-controls/waltz/wiki/Waltz-Workshop@ESRF)
 
-## IV. Advanced workshop [1,5h]
+## 14:00 Break
+
+## 14:15 IV. Advanced workshop [1h15']
 
    - Customizing application UI
    - Server side debugging
@@ -48,8 +56,8 @@ Practical exercises are [here](https://github.com/tango-controls/waltz/wiki/Walt
 
 Practical exercises are [here](https://github.com/tango-controls/waltz/wiki/Waltz-Workshop@ESRF_development#3-applying-custom-styles)
    
-## V. Conclusions
-## VI. Q&A session
+## 15:30 V. Conclusions and Q&A session
+## 15:45 End
 
 
 ***
