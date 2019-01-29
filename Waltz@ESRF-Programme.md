@@ -36,12 +36,15 @@ Course programme:
    - Implementing custom widget
    - Implementing custom application
 
+Practical exercises are [here](https://github.com/tango-controls/waltz/wiki/Waltz-Workshop@ESRF)
+
 ## IV. Advanced workshop [1,5h]
 
    - Customizing application UI
    - Server side debugging
-   - Security (LDAP + TAC)
    - HTTP/2.0
+
+Practical exercises are [here](https://github.com/tango-controls/waltz/wiki/Waltz-Workshop@ESRF_development#3-applying-custom-styles)
    
 ## V. Conclusions
 ## VI. Q&A session
