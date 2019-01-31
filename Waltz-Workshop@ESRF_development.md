@@ -156,15 +156,16 @@ _setup.js_ is required due to limitation of Nashorn (see upcoming presentation)
 
 Here we use existing _ImageView_ from Waltz platform. In the next step we will add data to it.
 
-2. Let's update our _PlotWidget_ every second. Add this code to _$ready.push(function(){...})_ in my_dashboard.js. 
+2. Let's update our _PlotWidget_ every second.  
 
 **NOTE** Change `localhost` to what you have in Waltz if your Tango Host name differs.
 
 **NOTE** Be sure your `sys/tg_test/1` device is exported. If not, execute `/usr/lib/tango/TangoTest test` in Terminal where your Tango Controls locates.
 
+Add this code to _$ready.push(function(){...})_ in my_dashboard.js.
 
 ```javascript
-    //file: resources/webix_widgets/my_dashboard.js#$init
+    //file: resources/webix_widgets/my_dashboard.js#$init#this.$ready
 
     //store our plot widget reference for later use
     var plot = $$(this).$$('mydashboard.plot');
