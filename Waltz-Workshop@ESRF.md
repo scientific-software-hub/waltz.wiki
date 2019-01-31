@@ -72,7 +72,7 @@ $>
 
 # II. Waltz (ex. TangoWebapp) installation guide
 
-1. Download and extract [Apache Tomcat 8.5.31](https://tomcat.apache.org/download-80.cgi#8.5.37) (_.zip_ – for Windows, _.tar.gz_ – for Linux) in your folder with REST.
+1. Download and extract [Apache Tomcat 9.0.14](http://apache.mediamirrors.org/tomcat/tomcat-9/v9.0.14/bin/apache-tomcat-9.0.14.tar.gz) in your folder with REST.
 
 2. Download _.war_ file of [Waltz v0.6.1](https://github.com/tango-controls/waltz/releases/download/v0.6.1/TangoWebapp.war) into /home/user/bin/apache-tomcat-8.5.37/webapps/
 
