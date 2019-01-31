@@ -31,8 +31,10 @@ echo "Using USERNAME=$USERNAME"
 JAVA_OPTS="-Xmx4G -Xshare:off -XX:+UseG1GC -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5009"
 echo "Using JAVA_OPTS=$JAVA_OPTS"
 
-/usr/bin/java -jar $JAVA_OPTS -DTANGO_HOST=$TANGO_HOST /home/$USERNAME/bin/rest-server-1.6.jar -nodb -dlist test/rest/0
+$JAVA_HOME/bin/java -jar $JAVA_OPTS -DTANGO_HOST=$TANGO_HOST /users/$USERNAME/bin/rest-server-1.6.jar -nodb -dlist test/rest/0
 ```
+
+**NOTE**: JAVA_HOME must be set to a valid Java 8 JDK e.g. `/usr/lib/jvm/java-1.8.0-openjdk-amd64`
 
 3. To make this file executable, in Terminal go to the folder and execute
 ```
@@ -42,6 +44,15 @@ $> chmod 777 TangoRestServer
 ```
 $> ./TangoRestServer
 ```
+
+OR
+
+```
+$> JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64  ./TangoRestServer
+```
+
+to run it on a specific JRE/JDK
+
 5. To test, open new Terminal and execute
 ```bash
 $> curl -u "tango-cs:tango" http://localhost:10001/tango/rest/rc4 | json_pp
@@ -82,18 +93,7 @@ You may get an error because there is no connection to Tango Controls (localhost
 
 This section describes how to setup [IntelliJ IDEA Ultimate](https://www.jetbrains.com/idea/download/download-thanks.html?platform=linux) for developing using Waltz platform. Setup for other IDEs should be the same in general.
 
-1. Clone Waltz:
-```
-$> git clone git@github.com:tango-controls/waltz.git
-```
-
-OR using https (if you have no github account):
-
-```
-$> git clone https://github.com/tango-controls/waltz.git
-```
-
-This will create **waltz** folder in the current folder.
+1. Download zipped Waltz from this repository home page and unzip it. This will create **waltz** folder in the current folder.
 
 2. Open intelliJ IDEA and start a new project using existing source (_File_ -> _New_ -> _Project from existing source..._) and choose cloned waltz folder.
 
