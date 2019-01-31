@@ -8,7 +8,7 @@ Organized on 01/02/2019.
 
 2. [Introduction](https://www.slideshare.net/secret/x32bfXKZD8HpZV)
 
-3. [Web/REST/Frontend](https://www.slideshare.net/secret/3MrXXp3D166tm)
+3. [Web/REST/Frontend](https://www.slideshare.net/secret/3MrXXp3D16y6tm)
 
 4. [Tango REST Server](https://www.slideshare.net/secret/5G0YZzsMmL9W9l)
 
