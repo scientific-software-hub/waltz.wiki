@@ -93,6 +93,8 @@ You may get an error because there is no connection to Tango Controls (localhost
 
 # III. IDE Setup
 
+**IDEA is under /opt/idea-IU...**
+
 This section describes how to setup [IntelliJ IDEA Ultimate](https://www.jetbrains.com/idea/download/download-thanks.html?platform=linux) for developing using Waltz platform. Setup for other IDEs should be the same in general.
 
 1. Download zipped Waltz from this repository home page and unzip it. This will create **waltz** folder in the current folder.
