@@ -2,7 +2,7 @@
 
 For installation instructions, please, refer to tango-controls tutorials: [how to install TangoWebapp](http://tango-controls.readthedocs.io/en/latest/tutorials-and-howtos/tutorials/install-tango-webapp.html)
 
-If you use TomCat from Linux repo (Ubuntu/Debian) TangoWebapp.war file by default goes into /var/lib/tomcat8/webapps
+If you use TomCat from Linux repo (Ubuntu/Debian) waltz.war file by default goes into /var/lib/tomcat8/webapps
 
 # How TangoWebapp is organized
 
